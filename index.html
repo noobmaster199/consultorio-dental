@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título y descripción: es lo que aparece en Google. Cámbialos por los del cliente. -->
+  <title>Sonríe Clínica Dental | Dentista en Aguascalientes</title>
+  <meta name="description" content="Consultorio dental en Aguascalientes. Limpiezas, resinas, ortodoncia y blanqueamiento. Agenda tu valoración por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a href="#inicio" class="logo">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s2.9 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>
+        <span>Sonríe Clínica Dental</span>
+      </a>
+
+      <!-- Botón que solo aparece en celular para abrir/cerrar el menú -->
+      <button class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="#servicios">Servicios</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#doctora">La doctora</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#agenda" class="boton boton--primario">Agendar cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PORTADA ============ -->
+    <section class="portada contenedor" id="inicio">
+      <div class="portada__texto">
+        <p class="etiqueta">Consultorio dental en Aguascalientes</p>
+        <h1>Una sonrisa sana, sin miedo y sin sorpresas en el precio</h1>
+        <p class="texto-grande">Limpiezas, resinas, ortodoncia y blanqueamiento con atención personal. Te decimos el costo antes de empezar.</p>
+        <div class="botones">
+          <a href="#agenda" class="boton boton--primario boton--grande">Agenda tu cita en línea</a>
+          <!-- tel: abre la app de llamadas en el celular. Pon el número con lada, sin espacios. -->
+          <a href="tel:+524490000000" class="boton boton--borde boton--grande">Llamar 449 000 0000</a>
+        </div>
+        <ul class="datos-rapidos">
+          <li>Cédula profesional 1234567</li>
+          <li>6 meses sin intereses</li>
+          <li>Lunes a sábado</li>
+        </ul>
+      </div>
+      <!-- Foto de ejemplo: Ozkan Guner en Unsplash (licencia gratuita de Unsplash). Para un cliente real, usa fotos de SU consultorio. -->
+      <!-- Efecto de profundidad: la foto se inclina un poco y dos tarjetas "flotan" encima. Solo CSS, sin librerías. -->
+      <div class="portada__visual">
+        <img src="https://images.unsplash.com/photo-1643660526741-094639fbe53a?fm=jpg&q=70&w=1200&fit=crop" alt="Sala de consultorio dental con sillón y equipo" class="foto foto--portada">
+        <div class="flotante flotante--arriba">
+          <strong>Te contestamos por WhatsApp</strong>
+          <span>En menos de 1 hora</span>
+        </div>
+        <div class="flotante flotante--abajo">
+          <strong>Valoración</strong>
+          <span>$400</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="seccion seccion--blanca" id="servicios">
+      <div class="contenedor">
+        <h2>Servicios</h2>
+        <p class="subtitulo">Organizados para que encuentres rápido lo que necesitas.</p>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <h3>Odontología general</h3>
+            <ul><li>Limpieza dental</li><li>Resinas</li><li>Extracciones</li><li>Valoración</li></ul>
+            <a href="#" class="boton boton--suave js-servicio" data-servicio="odontología general">Agendar este servicio</a>
+          </article>
+          <article class="tarjeta">
+            <h3>Estética dental</h3>
+            <ul><li>Blanqueamiento</li><li>Carillas</li><li>Diseño de sonrisa</li></ul>
+            <a href="#" class="boton boton--suave js-servicio" data-servicio="estética dental">Agendar este servicio</a>
+          </article>
+          <article class="tarjeta">
+            <h3>Ortodoncia y restauración</h3>
+            <ul><li>Brackets</li><li>Alineadores</li><li>Coronas</li><li>Endodoncia</li></ul>
+            <a href="#" class="boton boton--suave js-servicio" data-servicio="ortodoncia o restauración">Agendar este servicio</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENDA DE CITAS ============ -->
+    <!-- Versión maqueta: arma la cita y la manda por WhatsApp. Los horarios "ocupados" son de ejemplo.
+         En la versión funcional, los horarios salen de una base de datos. -->
+    <section class="seccion agenda" id="agenda">
+      <div class="contenedor">
+        <p class="sobretitulo">Agenda en línea</p>
+        <h2>Aparta tu cita en 1 minuto</h2>
+        <p class="subtitulo">Elige tratamiento, día y hora. Te confirmamos por WhatsApp.</p>
+
+        <div class="agenda__caja">
+          <form class="agenda__pasos" id="formAgenda" novalidate>
+            <!-- Paso 1 -->
+            <fieldset class="paso">
+              <legend><span class="paso__num">1</span>¿Qué necesitas?</legend>
+              <div class="opciones" id="opcTratamiento"></div>
+            </fieldset>
+
+            <!-- Paso 2 -->
+            <fieldset class="paso">
+              <legend><span class="paso__num">2</span>Elige el día</legend>
+              <div class="dias" id="opcDia"></div>
+            </fieldset>
+
+            <!-- Paso 3 -->
+            <fieldset class="paso">
+              <legend><span class="paso__num">3</span>Elige la hora</legend>
+              <p class="paso__ayuda" id="ayudaHora">Primero elige un día.</p>
+              <div class="horas" id="opcHora"></div>
+            </fieldset>
+
+            <!-- Paso 4 -->
+            <fieldset class="paso">
+              <legend><span class="paso__num">4</span>Tus datos</legend>
+              <div class="campos">
+                <label>Nombre<input type="text" id="campoNombre" autocomplete="name" placeholder="Ej. María González"></label>
+                <label>WhatsApp (10 dígitos)<input type="tel" id="campoTelefono" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 449 123 4567"></label>
+                <!-- Trampa para bots: invisible para personas -->
+                <label class="trampa" aria-hidden="true">Sitio web<input type="text" id="campoSitio" tabindex="-1" autocomplete="off"></label>
+                <label class="campos__ancho">¿Primera vez con nosotros?
+                  <select id="campoPrimera"><option>Sí, es mi primera vez</option><option>No, ya soy paciente</option></select>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <!-- Resumen que se va llenando -->
+          <aside class="resumen" aria-live="polite">
+            <h3>Tu cita</h3>
+            <dl>
+              <div><dt>Tratamiento</dt><dd id="resTratamiento">—</dd></div>
+              <div><dt>Día</dt><dd id="resDia">—</dd></div>
+              <div><dt>Hora</dt><dd id="resHora">—</dd></div>
+              <div><dt>Duración aprox.</dt><dd id="resDuracion">—</dd></div>
+              <div><dt>Precio desde</dt><dd id="resPrecio">—</dd></div>
+            </dl>
+            <button type="button" class="boton boton--primario boton--grande resumen__boton" id="btnConfirmar" disabled>Apartar mi cita</button>
+            <p class="resumen__nota" id="notaFalta">Te falta: tratamiento, día, hora, nombre y WhatsApp.</p>
+            <!-- Aparece cuando la cita se guardó en la base de datos -->
+            <div class="resumen__exito" id="citaExito" hidden>
+              <strong>¡Tu cita quedó apartada!</strong>
+              <p>Te confirmamos por WhatsApp. Si quieres, avísanos tú también.</p>
+              <a href="#" class="boton boton--borde" id="btnAvisarWhatsApp" target="_blank" rel="noopener">Mandar mensaje por WhatsApp</a>
+              <button type="button" class="enlace" id="btnOtraCita">Agendar otra cita</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA DOCTORA ============ -->
+    <!-- IMPORTANTE: datos de EJEMPLO. Con un cliente real van su formación, cédulas y certificaciones
+         reales (las cédulas se pueden verificar en el Registro Nacional de Profesionistas de la SEP). -->
+    <section class="seccion contenedor doctora" id="doctora">
+      <div class="doctora__lado">
+        <!-- Foto de ejemplo: SoyBreno en Unsplash (licencia gratuita de Unsplash). Para un cliente real, usa una foto de la doctora. -->
+        <img src="https://images.unsplash.com/photo-1681939282781-341ac4f61996?fm=jpg&q=70&w=700&fit=crop" alt="Dentista revisando los dientes de una paciente" class="doctora__foto">
+        <dl class="doctora__cifras">
+          <div><dt>Años de experiencia</dt><dd>10+</dd></div>
+          <div><dt>Especialidad</dt><dd>Estética</dd></div>
+        </dl>
+      </div>
+
+      <div class="doctora__info">
+        <p class="sobretitulo">Quién te atiende</p>
+        <h2>Dra. Laura Méndez Ríos</h2>
+        <p class="doctora__titulo">Cirujana Dentista · Especialista en Odontología Estética y Restauradora</p>
+        <p class="texto-grande">Atiende personalmente a cada paciente, desde la valoración hasta el seguimiento. Su enfoque: explicarte tus opciones con claridad, cuidar tu comodidad y darte resultados naturales que duren.</p>
+
+        <div class="doctora__bloques">
+          <div class="bloque">
+            <h3>Formación</h3>
+            <ol class="linea">
+              <li><span class="linea__anio">2010–2015</span><strong>Licenciatura en Cirujano Dentista</strong><span>Facultad de Odontología (ejemplo)</span></li>
+              <li><span class="linea__anio">2016–2018</span><strong>Especialidad en Odontología Estética y Restauradora</strong><span>Posgrado universitario (ejemplo)</span></li>
+              <li><span class="linea__anio">2019</span><strong>Diplomado en Ortodoncia con Alineadores</strong><span>Educación continua (ejemplo)</span></li>
+            </ol>
+          </div>
+
+          <div class="bloque">
+            <h3>Certificaciones y membresías</h3>
+            <ul class="checks">
+              <li>Certificación vigente por el consejo de su especialidad</li>
+              <li>Miembro del colegio de cirujanos dentistas del estado</li>
+              <li>Curso de carillas y diseño digital de sonrisa</li>
+              <li>Actualización anual en control de infecciones</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="insignias">
+          <span>Cédula profesional 1234567</span>
+          <span>Cédula de especialidad 7654321</span>
+        </div>
+        <p class="doctora__nota">Datos de ejemplo. Puedes verificar las cédulas reales en el Registro Nacional de Profesionistas de la SEP.</p>
+      </div>
+    </section>
+
+    <!-- ============ ANTES Y DESPUÉS ============ -->
+    <section class="seccion seccion--oscura">
+      <div class="contenedor">
+        <h2>Antes y después</h2>
+        <!-- IMPORTANTE: estas son fotos de ejemplo de Unsplash. En la página de un cliente real
+             van SUS casos (foto de antes y foto de después), con autorización escrita del paciente. -->
+        <p class="subtitulo">Fotos de ejemplo. Aquí van los casos reales del consultorio, con autorización escrita de cada paciente.</p>
+        <div class="rejilla">
+          <figure class="caso">
+            <div class="caso__marco">
+              <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa con dientes blancos" class="caso__foto">
+              <span class="caso__sello">Foto de ejemplo</span>
+            </div>
+            <figcaption><strong>Blanqueamiento</strong><span>Dientes varios tonos más claros, en consultorio.</span></figcaption>
+          </figure>
+          <figure class="caso">
+            <div class="caso__marco">
+              <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa de una mujer con labios rojos" class="caso__foto">
+              <span class="caso__sello">Foto de ejemplo</span>
+            </div>
+            <figcaption><strong>Carillas</strong><span>Forma y color uniformes para una sonrisa natural.</span></figcaption>
+          </figure>
+          <figure class="caso">
+            <div class="caso__marco">
+              <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" alt="Mujer colocándose alineadores transparentes" class="caso__foto">
+              <span class="caso__sello">Foto de ejemplo</span>
+            </div>
+            <figcaption><strong>Ortodoncia</strong><span>Brackets o alineadores transparentes.</span></figcaption>
+          </figure>
+        </div>
+        <!-- Créditos (licencia gratuita de Unsplash): Kamal Hoseinianzade (blanqueamiento y carillas), Harold Hisona (ortodoncia). -->
+      </div>
+    </section>
+
+    <!-- ============ RESEÑAS (solo reseñas REALES de Google) ============ -->
+    <section class="seccion contenedor">
+      <!-- IMPORTANTE: reseñas de EJEMPLO para la maqueta. En la página de un cliente real
+           se copian sus reseñas reales de Google (o se usa un widget de Google). Nunca inventadas. -->
+      <div class="resenas__encabezado">
+        <div>
+          <h2>Lo que dicen nuestros pacientes</h2>
+          <p class="subtitulo">Reseñas de ejemplo. Aquí van las reseñas reales del consultorio en Google.</p>
+        </div>
+        <div class="calificacion">
+          <span class="calificacion__numero">4.9</span>
+          <div>
+            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+            <span>Ejemplo · 128 reseñas en Google</span>
+          </div>
+        </div>
+      </div>
+      <div class="rejilla">
+        <blockquote class="resena">
+          <div class="resena__autor"><span class="avatar">M</span><div><cite>María G.</cite><span>Hace 2 semanas</span></div></div>
+          <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p>Me explicaron todo antes de empezar y el precio fue el mismo que me dijeron. Muy recomendable.</p>
+        </blockquote>
+        <blockquote class="resena">
+          <div class="resena__autor"><span class="avatar avatar--azul">J</span><div><cite>Jorge R.</cite><span>Hace 1 mes</span></div></div>
+          <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+          <p>Le tenía miedo al dentista y aquí me sentí tranquilo. Agendé por WhatsApp en minutos.</p>
+        </blockquote>
+        <blockquote class="resena">
+          <div class="resena__autor"><span class="avatar">A</span><div><cite>Ana L.</cite><span>Hace 3 meses</span></div></div>
+          <div class="estrellas" aria-label="4 de 5 estrellas">★★★★<span class="estrella-vacia">★</span></div>
+          <p>Buena atención y consultorio muy limpio. Me hice limpieza y blanqueamiento.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ PRECIOS ============ -->
+    <section class="seccion seccion--blanca" id="precios">
+      <div class="contenedor dos-columnas">
+        <div>
+          <h2>Precios claros</h2>
+          <p class="texto-grande">Precios de referencia. El costo final se confirma en tu valoración, antes de cualquier tratamiento.</p>
+          <p>Efectivo, tarjeta y transferencia. 6 meses sin intereses con tarjetas participantes.</p>
+        </div>
+        <ul class="lista-precios">
+          <li><span>Valoración</span><strong>$400</strong></li>
+          <li><span>Limpieza dental</span><strong>Desde $700</strong></li>
+          <li><span>Resina</span><strong>Desde $800</strong></li>
+          <li><span>Blanqueamiento</span><strong>Desde $2,500</strong></li>
+          <li><span>Ortodoncia con brackets (tratamiento completo)</span><strong>Desde $20,000</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ UBICACIÓN ============ -->
+    <section class="seccion contenedor dos-columnas" id="ubicacion">
+      <div>
+        <h2>Visítanos</h2>
+        <address class="texto-grande">Av. de la Sonrisa 123, Col. Ejemplo, Aguascalientes, Ags.</address>
+        <dl class="horario">
+          <div><dt>Lunes a viernes</dt><dd>9:00 a 19:00</dd></div>
+          <div><dt>Sábado</dt><dd>9:00 a 14:00</dd></div>
+          <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+        </dl>
+        <a href="https://maps.google.com/?q=Zona+Centro,+Aguascalientes,+Ags." target="_blank" rel="noopener" class="boton boton--borde">Abrir en Google Maps</a>
+      </div>
+      <!-- Mapa de Google sin clave de API: cambia lo que va después de q= por la dirección del cliente -->
+      <iframe class="mapa" title="Mapa de la ubicación del consultorio"
+        src="https://www.google.com/maps?q=Zona+Centro,+Aguascalientes,+Ags.&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- ============ PRIMERA VISITA ============ -->
+    <section class="seccion seccion--blanca" id="primera-visita">
+      <div class="contenedor">
+        <p class="sobretitulo">Sin sorpresas</p>
+        <h2>Así es tu primera visita</h2>
+        <p class="subtitulo">Sabes qué va a pasar y cuánto cuesta antes de empezar cualquier tratamiento.</p>
+        <ol class="proceso">
+          <li class="proceso__paso">
+            <span class="proceso__num">01</span>
+            <h3>Agendas</h3>
+            <p>Eliges día y hora aquí mismo y te confirmamos por WhatsApp.</p>
+          </li>
+          <li class="proceso__paso">
+            <span class="proceso__num">02</span>
+            <h3>Valoración</h3>
+            <p>La doctora revisa tu boca, toma fotos y, si hace falta, radiografías.</p>
+          </li>
+          <li class="proceso__paso">
+            <span class="proceso__num">03</span>
+            <h3>Plan y presupuesto</h3>
+            <p>Te explicamos las opciones y te damos el costo por escrito. Tú decides.</p>
+          </li>
+          <li class="proceso__paso">
+            <span class="proceso__num">04</span>
+            <h3>Tratamiento y seguimiento</h3>
+            <p>Empezamos cuando estés listo y te recordamos tus citas de revisión.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <!-- <details> abre y cierra solo, sin JavaScript. -->
+    <section class="seccion contenedor faq" id="preguntas">
+      <div class="faq__intro">
+        <h2>Preguntas frecuentes</h2>
+        <p class="subtitulo">¿No encuentras tu duda? Escríbenos por WhatsApp.</p>
+        <a href="#" class="boton boton--borde js-whatsapp">Preguntar por WhatsApp</a>
+      </div>
+      <div class="faq__lista">
+        <details>
+          <summary>¿Duele la limpieza dental?</summary>
+          <p>Normalmente no. Puedes sentir algo de sensibilidad si hay mucho sarro. Si te pasa, usamos anestesia local o gel para que estés cómodo.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta la valoración y qué incluye?</summary>
+          <p>Cuesta $400 e incluye revisión completa, fotos intraorales y tu plan de tratamiento con presupuesto por escrito.</p>
+        </details>
+        <details>
+          <summary>¿Atienden urgencias?</summary>
+          <p>Sí. Si tienes dolor, elige "Tengo dolor" en la agenda o escríbenos por WhatsApp y te damos el primer espacio libre del día.</p>
+        </details>
+        <details>
+          <summary>¿Puedo pagar a meses?</summary>
+          <p>Sí, 6 meses sin intereses con tarjetas participantes. También aceptamos efectivo y transferencia.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto dura un tratamiento de ortodoncia?</summary>
+          <p>Depende de cada caso, en general de 12 a 24 meses. En la valoración de ortodoncia te damos un tiempo estimado.</p>
+        </details>
+        <details>
+          <summary>¿Dan factura?</summary>
+          <p>Sí. Pide tu factura el mismo día del pago con tus datos fiscales.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ LLAMADO FINAL ============ -->
+    <section class="contenedor">
+      <div class="llamado">
+        <div>
+          <h2>¿Listo para tu valoración?</h2>
+          <p>Escríbenos y te damos el primer horario disponible.</p>
+        </div>
+        <a href="#agenda" class="boton boton--blanco boton--grande">Agendar mi cita</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span>© <span id="anio"></span> Sonríe Clínica Dental · Responsable sanitario: Dra. Laura Méndez Ríos · Cédula 1234567 · Sitio de demostración: negocio y datos ficticios</span>
+      <span class="pie__enlaces"><a href="aviso-privacidad.html">Aviso de privacidad</a><a href="panel/">Acceso consultorio</a></span>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (siempre visible) -->
+  <a href="#" class="whatsapp-flotante js-whatsapp" aria-label="Escribir por WhatsApp">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg>
+  </a>
+
+  <!-- Librería oficial de Supabase (base de datos). Versión fija. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

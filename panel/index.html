@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panel del consultorio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Para que se pueda instalar como app (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2a5d9f">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Consultorio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+  <!-- ============ PANTALLA 1: INICIAR SESIÓN ============ -->
+  <main class="login" id="pantallaLogin" hidden>
+    <form class="login__caja" id="formLogin">
+      <img src="icono.svg" alt="" width="56" height="56" class="login__icono">
+      <h1 class="js-nombre-consultorio">Consultorio</h1>
+      <p class="login__sub">Panel de citas</p>
+      <label>Correo<input type="email" id="loginCorreo" autocomplete="username" required></label>
+      <label>Contraseña<input type="password" id="loginClave" autocomplete="current-password" required></label>
+      <button type="submit" class="btn btn--primario btn--ancho" id="btnEntrar">Entrar</button>
+      <p class="login__error" id="loginError" role="alert"></p>
+      <p class="login__demo" id="loginDemo" hidden>Modo demo: escribe cualquier correo y contraseña.</p>
+    </form>
+  </main>
+
+  <!-- ============ PANTALLA 2: EL PANEL ============ -->
+  <div class="app" id="pantallaApp" hidden>
+    <header class="barra">
+      <div class="barra__titulo">
+        <img src="icono.svg" alt="" width="32" height="32">
+        <div>
+          <strong class="js-nombre-consultorio">Consultorio</strong>
+          <span id="fechaHoy"></span>
+        </div>
+      </div>
+      <button class="btn btn--fantasma" id="btnSalir">Salir</button>
+    </header>
+
+    <div class="contenido">
+      <span class="sello-demo" id="selloDemo" hidden>Modo demo · datos de ejemplo</span>
+
+      <!-- Avisos para instalar la app y activar notificaciones -->
+      <div class="aviso" id="avisoNotif" hidden>
+        <div><strong>Activa los avisos</strong><span>Te avisamos en cuanto un paciente aparte una cita.</span></div>
+        <button class="btn btn--primario" id="btnNotif">Activar</button>
+      </div>
+      <div class="aviso aviso--suave" id="avisoInstalar" hidden>
+        <div><strong>Instala el panel en tu celular</strong><span id="textoInstalar">Ábrelo como app, con su propio ícono.</span></div>
+        <button class="btn btn--borde" id="btnInstalar">Instalar</button>
+      </div>
+
+      <!-- Resumen -->
+      <section class="cifras" aria-label="Resumen">
+        <div class="cifra"><span class="cifra__num" id="cifraHoy">0</span><span>citas hoy</span></div>
+        <div class="cifra cifra--alerta"><span class="cifra__num" id="cifraPendientes">0</span><span>por confirmar</span></div>
+        <div class="cifra"><span class="cifra__num" id="cifraManana">0</span><span>mañana</span></div>
+      </section>
+
+      <!-- Pestañas -->
+      <nav class="pestanas" role="tablist">
+        <button role="tab" class="pestana activa" data-vista="hoy" aria-selected="true">Hoy</button>
+        <button role="tab" class="pestana" data-vista="manana" aria-selected="false">Mañana</button>
+        <button role="tab" class="pestana" data-vista="proximas" aria-selected="false">Próximas</button>
+        <button role="tab" class="pestana" data-vista="pendientes" aria-selected="false">Por confirmar <span class="burbuja" id="burbujaPendientes" hidden></span></button>
+      </nav>
+
+      <section class="lista" id="lista" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <!-- Mensaje flotante -->
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Librería oficial de Supabase. Versión fija. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="../config.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
