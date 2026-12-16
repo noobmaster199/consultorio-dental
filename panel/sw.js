@@ -4,7 +4,7 @@
 // Guarda una copia de la "cáscara" del panel para que abra
 // rápido; las citas SIEMPRE se piden frescas a la base de datos.
 // =========================================================
-const CACHE = "panel-v1";
+const CACHE = "panel-v2";
 const ARCHIVOS = ["./", "index.html", "panel.css", "panel.js", "../config.js", "icono.svg", "icono-192.png", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
@@ -27,6 +27,22 @@ self.addEventListener("fetch", function (e) {
       .then(function (r) { const copia = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copia); }); return r; })
       .catch(function () { return caches.match(e.request); })
   );
+});
+
+// Llegó un aviso desde el servidor (función avisar-cita): lo mostramos,
+// aunque la app esté cerrada
+self.addEventListener("push", function (e) {
+  let datos = { title: "Nueva cita", body: "Abre el panel para verla." };
+  try { if (e.data) datos = Object.assign(datos, e.data.json()); } catch (err) {}
+  e.waitUntil(self.registration.showNotification(datos.title, {
+    body: datos.body,
+    icon: "icono-192.png",
+    badge: "icono-192.png",
+    tag: datos.tag || "cita",
+    renotify: true,
+    vibrate: [200, 100, 200],
+    data: { url: datos.url || "./" }
+  }));
 });
 
 // Al tocar una notificación, abre (o enfoca) el panel

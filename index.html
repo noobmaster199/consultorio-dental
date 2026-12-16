@@ -79,18 +79,27 @@
         <p class="subtitulo">Organizados para que encuentres rápido lo que necesitas.</p>
         <div class="rejilla">
           <article class="tarjeta">
+            <span class="tarjeta__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s2.9 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></span>
             <h3>Odontología general</h3>
+            <p class="tarjeta__desc">Prevención y cuidado del día a día para mantener tu boca sana.</p>
             <ul><li>Limpieza dental</li><li>Resinas</li><li>Extracciones</li><li>Valoración</li></ul>
+            <p class="tarjeta__precio"><span>Valoración desde</span> <strong>$400</strong></p>
             <a href="#" class="boton boton--suave js-servicio" data-servicio="odontología general">Agendar este servicio</a>
           </article>
           <article class="tarjeta">
+            <span class="tarjeta__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
             <h3>Estética dental</h3>
-            <ul><li>Blanqueamiento</li><li>Carillas</li><li>Diseño de sonrisa</li></ul>
+            <p class="tarjeta__desc">Mejora el color, la forma y la armonía de tu sonrisa.</p>
+            <ul><li>Blanqueamiento</li><li>Carillas</li><li>Diseño de sonrisa</li><li>Contorneado de encías</li></ul>
+            <p class="tarjeta__precio"><span>Desde</span> <strong>$2,500</strong></p>
             <a href="#" class="boton boton--suave js-servicio" data-servicio="estética dental">Agendar este servicio</a>
           </article>
           <article class="tarjeta">
+            <span class="tarjeta__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5"/><rect x="16" y="8" width="5" height="8" rx="1.5"/><path d="M2 12h20"/></svg></span>
             <h3>Ortodoncia y restauración</h3>
+            <p class="tarjeta__desc">Alinea tus dientes y recupera piezas dañadas o perdidas.</p>
             <ul><li>Brackets</li><li>Alineadores</li><li>Coronas</li><li>Endodoncia</li></ul>
+            <p class="tarjeta__precio"><span>Valoración desde</span> <strong>$400</strong></p>
             <a href="#" class="boton boton--suave js-servicio" data-servicio="ortodoncia o restauración">Agendar este servicio</a>
           </article>
         </div>
@@ -139,6 +148,8 @@
                   <select id="campoPrimera"><option>Sí, es mi primera vez</option><option>No, ya soy paciente</option></select>
                 </label>
               </div>
+              <!-- Captcha de Cloudflare: aquí aparece la casilla "verificar que eres humano" -->
+              <div id="captcha" class="captcha"></div>
             </fieldset>
           </form>
 
@@ -220,26 +231,50 @@
         <h2>Antes y después</h2>
         <!-- IMPORTANTE: estas son fotos de ejemplo de Unsplash. En la página de un cliente real
              van SUS casos (foto de antes y foto de después), con autorización escrita del paciente. -->
-        <p class="subtitulo">Fotos de ejemplo. Aquí van los casos reales del consultorio, con autorización escrita de cada paciente.</p>
+        <p class="subtitulo">Desliza la barra para comparar. Simulación de ejemplo: aquí van los casos reales del consultorio, con autorización escrita de cada paciente.</p>
         <div class="rejilla">
           <figure class="caso">
-            <div class="caso__marco">
-              <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa con dientes blancos" class="caso__foto">
-              <span class="caso__sello">Foto de ejemplo</span>
+            <!-- Comparador: arrastra la barra. "antes" usa la misma foto con un filtro (SIMULACIÓN).
+                 Con un cliente real: dos fotos reales (antes y después) del mismo paciente, con su autorización. -->
+            <div class="comparador" style="--pos: 50%">
+              <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa con dientes blancos, después" class="comparador__foto">
+              <div class="comparador__antes" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" alt="" class="comparador__foto comparador__foto--antes">
+              </div>
+              <span class="comparador__etiqueta comparador__etiqueta--antes">Antes</span>
+              <span class="comparador__etiqueta comparador__etiqueta--despues">Después</span>
+              <div class="comparador__linea" aria-hidden="true"><span class="comparador__manija">‹ ›</span></div>
+              <input type="range" min="0" max="100" value="50" class="comparador__control" aria-label="Comparar antes y después: Blanqueamiento">
             </div>
-            <figcaption><strong>Blanqueamiento</strong><span>Dientes varios tonos más claros, en consultorio.</span></figcaption>
+            <figcaption><strong>Blanqueamiento</strong><span>Varios tonos más claros en una sola sesión.</span></figcaption>
           </figure>
           <figure class="caso">
-            <div class="caso__marco">
-              <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa de una mujer con labios rojos" class="caso__foto">
-              <span class="caso__sello">Foto de ejemplo</span>
+            <!-- Comparador: arrastra la barra. "antes" usa la misma foto con un filtro (SIMULACIÓN).
+                 Con un cliente real: dos fotos reales (antes y después) del mismo paciente, con su autorización. -->
+            <div class="comparador" style="--pos: 50%">
+              <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa de una mujer, después" class="comparador__foto">
+              <div class="comparador__antes" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" alt="" class="comparador__foto comparador__foto--antes">
+              </div>
+              <span class="comparador__etiqueta comparador__etiqueta--antes">Antes</span>
+              <span class="comparador__etiqueta comparador__etiqueta--despues">Después</span>
+              <div class="comparador__linea" aria-hidden="true"><span class="comparador__manija">‹ ›</span></div>
+              <input type="range" min="0" max="100" value="50" class="comparador__control" aria-label="Comparar antes y después: Carillas">
             </div>
-            <figcaption><strong>Carillas</strong><span>Forma y color uniformes para una sonrisa natural.</span></figcaption>
+            <figcaption><strong>Carillas</strong><span>Forma y color uniformes, con aspecto natural.</span></figcaption>
           </figure>
           <figure class="caso">
-            <div class="caso__marco">
-              <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" alt="Mujer colocándose alineadores transparentes" class="caso__foto">
-              <span class="caso__sello">Foto de ejemplo</span>
+            <!-- Comparador: arrastra la barra. "antes" usa la misma foto con un filtro (SIMULACIÓN).
+                 Con un cliente real: dos fotos reales (antes y después) del mismo paciente, con su autorización. -->
+            <div class="comparador" style="--pos: 50%">
+              <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" alt="Mujer con alineadores transparentes, después" class="comparador__foto">
+              <div class="comparador__antes" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" alt="" class="comparador__foto comparador__foto--antes">
+              </div>
+              <span class="comparador__etiqueta comparador__etiqueta--antes">Antes</span>
+              <span class="comparador__etiqueta comparador__etiqueta--despues">Después</span>
+              <div class="comparador__linea" aria-hidden="true"><span class="comparador__manija">‹ ›</span></div>
+              <input type="range" min="0" max="100" value="50" class="comparador__control" aria-label="Comparar antes y después: Ortodoncia">
             </div>
             <figcaption><strong>Ortodoncia</strong><span>Brackets o alineadores transparentes.</span></figcaption>
           </figure>
@@ -391,8 +426,8 @@
     <section class="contenedor">
       <div class="llamado">
         <div>
-          <h2>¿Listo para tu valoración?</h2>
-          <p>Escríbenos y te damos el primer horario disponible.</p>
+          <h2>Tu próxima sonrisa empieza aquí</h2>
+          <p>Elige tu horario en un minuto. Sin llamadas, sin esperas.</p>
         </div>
         <a href="#agenda" class="boton boton--blanco boton--grande">Agendar mi cita</a>
       </div>

@@ -119,6 +119,36 @@ const NOMBRES_DIA = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const NOMBRES_DIA_LARGO = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const NOMBRES_MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
+// --- Captcha de Cloudflare (Turnstile) ---
+// Solo se usa si hay base de datos y Site Key en config.js.
+const USA_CAPTCHA = !!(db && CONFIG.TURNSTILE_SITE_KEY);
+let tokenCaptcha = null;
+let widgetCaptcha = null;
+
+function reiniciarCaptcha() {
+  tokenCaptcha = null;
+  if (window.turnstile && widgetCaptcha !== null) window.turnstile.reset(widgetCaptcha);
+}
+
+if (USA_CAPTCHA) {
+  // Cloudflare llama a esta función cuando su script terminó de cargar
+  window.captchaListo = function () {
+    widgetCaptcha = window.turnstile.render("#captcha", {
+      sitekey: CONFIG.TURNSTILE_SITE_KEY,
+      language: "es",
+      callback: function (token) { tokenCaptcha = token; actualizarResumen(); },
+      "expired-callback": function () { tokenCaptcha = null; actualizarResumen(); },
+      "error-callback": function () { tokenCaptcha = null; actualizarResumen(); }
+    });
+  };
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=captchaListo";
+  s.async = true;
+  document.head.appendChild(s);
+} else {
+  document.getElementById("captcha").hidden = true;
+}
+
 const cita = { tratamiento: null, dia: null, hora: null };
 let ocupadosReales = new Set(); // "2026-12-17 10:00" (solo con base de datos)
 let guardando = false;
@@ -288,6 +318,7 @@ function actualizarResumen() {
   if (!cita.hora) falta.push("hora");
   if (campoNombre.value.trim().length < 2) falta.push("nombre");
   if (telefonoLimpio().length !== 10) falta.push("WhatsApp de 10 dígitos");
+  if (USA_CAPTCHA && !tokenCaptcha) falta.push("verificación");
 
   btnConfirmar.disabled = falta.length > 0 || guardando;
   notaFalta.textContent = falta.length
@@ -327,27 +358,47 @@ btnConfirmar.addEventListener("click", async function () {
   btnConfirmar.textContent = "Apartando…";
   actualizarResumen();
 
-  const { error } = await db.from("citas").insert({
+  const datos = {
     fecha: claveFecha(cita.dia),
     hora: horaDosDigitos(cita.hora),
     tratamiento: cita.tratamiento.nombre,
     nombre: campoNombre.value.trim(),
     telefono: telefonoLimpio(),
     primera_vez: campoPrimera.selectedIndex === 0
-  });
+  };
+
+  // Con captcha: la cita pasa por la función "apartar-cita", que revisa
+  // el captcha en el servidor. Sin captcha: directo a la tabla.
+  let codigoError = null;
+  if (USA_CAPTCHA) {
+    const { error } = await db.functions.invoke("apartar-cita", { body: Object.assign({ token: tokenCaptcha }, datos) });
+    if (error) {
+      codigoError = "SERVIDOR";
+      try { codigoError = (await error.context.json()).error || codigoError; } catch (e) {}
+    }
+    reiniciarCaptcha(); // cada token sirve una sola vez
+  } else {
+    const { error } = await db.from("citas").insert(datos);
+    if (error) {
+      const m = error.message || "";
+      codigoError = error.code === "23505" ? "OCUPADO" :
+        m.includes("LIMITE_TELEFONO") ? "LIMITE_TELEFONO" :
+        m.includes("DEMASIADAS_CITAS") ? "DEMASIADAS_CITAS" : "SERVIDOR";
+    }
+  }
 
   guardando = false;
   btnConfirmar.textContent = "Apartar mi cita";
 
-  if (error) {
-    // 23505 = alguien más apartó ese mismo horario hace un momento
-    await cargarOcupados(); // primero refrescamos los horarios...
-    const msg = error.message || "";             // ...y luego mostramos el aviso
-    notaFalta.textContent =
-      error.code === "23505" ? "Alguien acaba de apartar esa hora. Elige otra, por favor." :
-      msg.includes("LIMITE_TELEFONO") ? "Ese WhatsApp ya tiene una cita apartada. Para cambiarla, escríbenos por WhatsApp." :
-      msg.includes("DEMASIADAS_CITAS") ? "La agenda en línea está muy ocupada en este momento. Escríbenos por WhatsApp y te damos lugar." :
-      "No se pudo guardar tu cita. Intenta de nuevo o escríbenos por WhatsApp.";
+  if (codigoError) {
+    await cargarOcupados(); // primero refrescamos los horarios y luego mostramos el aviso
+    const MENSAJES = {
+      OCUPADO: "Alguien acaba de apartar esa hora. Elige otra, por favor.",
+      LIMITE_TELEFONO: "Ese WhatsApp ya tiene una cita apartada. Para cambiarla, escríbenos por WhatsApp.",
+      DEMASIADAS_CITAS: "La agenda en línea está muy ocupada en este momento. Escríbenos por WhatsApp y te damos lugar.",
+      CAPTCHA: "No pudimos verificar que eres una persona. Vuelve a marcar la verificación e intenta de nuevo."
+    };
+    notaFalta.textContent = MENSAJES[codigoError] || "No se pudo guardar tu cita. Intenta de nuevo o escríbenos por WhatsApp.";
     notaFalta.classList.add("resumen__nota--error");
     return;
   }
@@ -378,3 +429,14 @@ document.getElementById("btnOtraCita").addEventListener("click", function () {
 
 actualizarResumen();
 cargarOcupados();
+
+// =========================================================
+// 6. COMPARADOR ANTES / DESPUÉS
+//    El control deslizable cambia la variable CSS --pos.
+// =========================================================
+document.querySelectorAll(".comparador").forEach(function (comp) {
+  const control = comp.querySelector(".comparador__control");
+  control.addEventListener("input", function () {
+    comp.style.setProperty("--pos", control.value + "%");
+  });
+});

@@ -17,5 +17,14 @@ window.CONFIG = {
   // 2. WhatsApp del consultorio: código de país (52) + 10 dígitos.
   NUMERO_WHATSAPP: "52XXXXXXXXXX",
 
-  NOMBRE_CONSULTORIO: "Sonríe Clínica Dental"
+  NOMBRE_CONSULTORIO: "Sonríe Clínica Dental",
+
+  // 3. Llave PÚBLICA de avisos (Web Push). Esta sí puede ir en la página.
+  //    Su pareja, la llave PRIVADA, va SOLO en Supabase > Edge Functions > Secrets.
+  // 4. Captcha de Cloudflare Turnstile: la "Site Key" (pública).
+  //    La "Secret Key" va SOLO en Supabase > Edge Functions > Secrets.
+  //    Si la dejas vacía, la página no usa captcha.
+  TURNSTILE_SITE_KEY: "",   // <- cuando termines el Paso 10, pega aquí: 0x4AAAAAAGyXCXnAXv0D0U7s
+
+  VAPID_PUBLIC_KEY: "BGdKhkL1VdaBdSliye5YC8ocm1AFqs20iaYHfGXJZTR3XIU7A5gYyYRdPaS2RS7Qcc6cpxPxEc4VmK-ktnWQpko"
 };

@@ -113,7 +113,16 @@ $("formLogin").addEventListener("submit", async function (e) {
 
 $("btnSalir").addEventListener("click", async function () {
   if (canal) { db.removeChannel(canal); canal = null; }
-  if (DEMO) sessionStorageSeguro("demo", null); else await db.auth.signOut();
+  if (DEMO) sessionStorageSeguro("demo", null);
+  else {
+    // Al cerrar sesión, este celular deja de recibir avisos
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) { await db.from("suscripciones_push").delete().eq("endpoint", sub.endpoint); await sub.unsubscribe(); }
+    } catch (e) { /* si falla, igual cerramos sesión */ }
+    await db.auth.signOut();
+  }
   citas = [];
   mostrar("login");
 });
@@ -309,9 +318,13 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").then(function (r) { registroSW = r; }).catch(function () {});
 }
 
-function prepararAvisos() {
-  // Notificaciones
-  if ("Notification" in window && Notification.permission === "default") $("avisoNotif").hidden = false;
+async function prepararAvisos() {
+  // Notificaciones: mostramos el aviso si faltan permisos o si este celular
+  // todavía no está registrado para recibir avisos con la app cerrada
+  if ("Notification" in window && Notification.permission !== "denied") {
+    const registrado = await celularRegistrado();
+    $("avisoNotif").hidden = Notification.permission === "granted" && registrado;
+  }
 
   // Instalar: Android/Chrome da un evento; en iPhone se hace desde "Compartir"
   const yaInstalada = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
@@ -323,18 +336,70 @@ function prepararAvisos() {
   }
 }
 
+// ¿Este celular ya está suscrito a los avisos (Web Push)?
+async function celularRegistrado() {
+  if (DEMO || !CONFIG.VAPID_PUBLIC_KEY || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+    return Notification.permission === "granted";
+  }
+  const reg = await navigator.serviceWorker.ready;
+  return !!(await reg.pushManager.getSubscription());
+}
+
+// La llave pública viene en "base64 para URL"; el navegador la quiere en bytes
+function llaveEnBytes(base64) {
+  const relleno = "=".repeat((4 - (base64.length % 4)) % 4);
+  const texto = atob((base64 + relleno).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(texto, function (c) { return c.charCodeAt(0); });
+}
+
+function nombreDispositivo() {
+  const ua = navigator.userAgent;
+  const so = /android/i.test(ua) ? "Android" : /iphone|ipad/i.test(ua) ? "iPhone" : /windows/i.test(ua) ? "Windows" : /mac/i.test(ua) ? "Mac" : "Otro";
+  const nav = /edg/i.test(ua) ? "Edge" : /chrome|crios/i.test(ua) ? "Chrome" : /firefox/i.test(ua) ? "Firefox" : /safari/i.test(ua) ? "Safari" : "Navegador";
+  return so + " · " + nav;
+}
+
 $("btnNotif").addEventListener("click", async function () {
   const permiso = await Notification.requestPermission();
+  if (permiso !== "granted") {
+    $("avisoNotif").hidden = true;
+    toast("Puedes activarlos después en los ajustes del navegador.");
+    return;
+  }
+
+  // Avisos con la app cerrada: registramos este celular en la base de datos
+  if (!DEMO && CONFIG.VAPID_PUBLIC_KEY && "PushManager" in window) {
+    $("btnNotif").disabled = true;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) ||
+        (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llaveEnBytes(CONFIG.VAPID_PUBLIC_KEY) }));
+      const datos = sub.toJSON();
+      const { error } = await db.from("suscripciones_push").upsert({
+        endpoint: datos.endpoint, p256dh: datos.keys.p256dh, auth: datos.keys.auth, dispositivo: nombreDispositivo()
+      }, { onConflict: "endpoint" });
+      if (error) throw error;
+    } catch (e) {
+      console.error(e);
+      $("btnNotif").disabled = false;
+      toast("No se pudieron activar los avisos. Intenta de nuevo.");
+      return;
+    }
+  } else if (!DEMO && /iphone|ipad/i.test(navigator.userAgent) && !("PushManager" in window)) {
+    toast("En iPhone, primero agrega el panel a inicio y ábrelo desde ahí.");
+  }
+
   $("avisoNotif").hidden = true;
-  if (permiso === "granted") notificar("Avisos activados", "Te avisaremos cuando llegue una cita nueva.");
-  else toast("Puedes activarlos después en los ajustes del navegador.");
+  notificar("Avisos activados", "Te avisaremos cuando llegue una cita nueva, aunque tengas la app cerrada.");
 });
 
 function notificar(titulo, texto) {
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   const opciones = { body: texto, icon: "icono-192.png", badge: "icono-192.png", tag: "cita-" + Date.now() };
-  if (registroSW) registroSW.showNotification(titulo, opciones);
-  else new Notification(titulo, opciones);
+  try {
+    if (registroSW) registroSW.showNotification(titulo, opciones).catch(function () {});
+    else new Notification(titulo, opciones);
+  } catch (e) { /* si el navegador no deja, basta con el mensaje en pantalla */ }
 }
 
 let eventoInstalar = null;
