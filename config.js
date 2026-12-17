@@ -18,6 +18,14 @@ window.CONFIG = {
   NUMERO_WHATSAPP: "52XXXXXXXXXX",
 
   NOMBRE_CONSULTORIO: "Sonríe Clínica Dental",
+  // Teléfono para el botón "Llamar" de la página del QR
+  TELEFONO: "+524490000000",
+  // Enlace directo para dejar reseña en Google (en Google Business Profile:
+  // "Pedir reseñas" te da este link). Vacío = abre la búsqueda del consultorio en Maps.
+  GOOGLE_RESENA_URL: "",
+
+  // Dirección que va en el mensaje de confirmación por WhatsApp y en la página del QR (puede ir vacía)
+  DIRECCION: "Av. de la Sonrisa 123, Col. Ejemplo, Aguascalientes",
 
   // 3. Llave PÚBLICA de avisos (Web Push). Esta sí puede ir en la página.
   //    Su pareja, la llave PRIVADA, va SOLO en Supabase > Edge Functions > Secrets.
@@ -25,6 +33,10 @@ window.CONFIG = {
   //    La "Secret Key" va SOLO en Supabase > Edge Functions > Secrets.
   //    Si la dejas vacía, la página no usa captcha.
   TURNSTILE_SITE_KEY: "",   // <- cuando termines el Paso 10, pega aquí: 0x4AAAAAAGyXCXnAXv0D0U7s
+
+  // 5. Anticipo con Mercado Pago. Ponlo en true SOLO cuando termines el
+  //    Paso 11 de la guía (necesita también el captcha del Paso 10).
+  PAGOS_ACTIVOS: false,
 
   VAPID_PUBLIC_KEY: "BGdKhkL1VdaBdSliye5YC8ocm1AFqs20iaYHfGXJZTR3XIU7A5gYyYRdPaS2RS7Qcc6cpxPxEc4VmK-ktnWQpko"
 };

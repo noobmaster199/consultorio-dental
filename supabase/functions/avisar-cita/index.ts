@@ -8,6 +8,8 @@
 //
 // Secretos que necesita (Edge Functions > Secrets en Supabase):
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_CORREO
+//   AVISO_SECRETO -> una contraseña inventada. El Database Webhook la manda
+//                    en el encabezado "x-aviso"; sin ella la función no hace nada.
 // SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY ya los pone Supabase solo.
 // =====================================================================
 import webpush from "npm:web-push@3.6.7";
@@ -37,6 +39,10 @@ export function textoAviso(c: { nombre: string; tratamiento: string; fecha: stri
 }
 
 Deno.serve(async (req) => {
+  // Solo la base de datos (el webhook) conoce el secreto
+  const secreto = Deno.env.get("AVISO_SECRETO");
+  if (!secreto || req.headers.get("x-aviso") !== secreto) return new Response("no autorizado", { status: 401 });
+
   let cuerpo;
   try { cuerpo = await req.json(); } catch { return new Response("JSON inválido", { status: 400 }); }
 
@@ -44,25 +50,33 @@ Deno.serve(async (req) => {
     return new Response("ignorado", { status: 200 });
   }
 
-  // Seguridad: no le creemos al mensaje. Buscamos la cita en la base de
-  // datos y solo avisamos si de verdad existe y es de hace un momento.
-  // Así nadie puede usar esta función para mandarle avisos falsos al doctor.
+  // Seguridad: no le creemos al mensaje. Marcamos la cita como "avisada" en un
+  // solo paso: si ya estaba avisada o es vieja, no se manda nada. Así cada cita
+  // suena UNA sola vez aunque alguien repita la llamada.
+  const cincoMin = new Date(Date.now() - 5 * 60 * 1000).toISOString();
   const { data: cita } = await db
     .from("citas")
-    .select("id, nombre, tratamiento, fecha, hora, creada_en")
+    .update({ avisada: true })
     .eq("id", cuerpo.record.id)
+    .eq("avisada", false)
+    .gte("creada_en", cincoMin)
+    .select("id, nombre, tratamiento, fecha, hora, origen")
     .maybeSingle();
 
-  if (!cita || Date.now() - new Date(cita.creada_en).getTime() > 5 * 60 * 1000) {
-    return new Response("cita no válida", { status: 200 });
-  }
+  if (!cita) return new Response("nada que avisar", { status: 200 });
+  // Si la capturó el propio consultorio, no tiene caso avisarle a la doctora
+  if (cita.origen === "consultorio") return new Response("la capturó el consultorio", { status: 200 });
 
   const aviso = JSON.stringify({ ...textoAviso(cita), url: "./", tag: `cita-${cita.id}` });
 
-  const { data: celulares } = await db.from("suscripciones_push").select("id, endpoint, p256dh, auth");
+  // Solo celulares de quien SIGUE siendo personal del consultorio
+  const { data: personal } = await db.from("personal").select("user_id");
+  const activos = new Set((personal ?? []).map((p) => p.user_id));
+  const { data: todos } = await db.from("suscripciones_push").select("id, user_id, endpoint, p256dh, auth");
+  const celulares = (todos ?? []).filter((s) => activos.has(s.user_id));
 
   let enviados = 0;
-  await Promise.all((celulares ?? []).map(async (s) => {
+  await Promise.all(celulares.map(async (s) => {
     try {
       await webpush.sendNotification(
         { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letrero QR para mostrador</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Mismas fuentes que el sitio. Pedimos también Fraunces en cursiva para el título -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       LETRERO DE MOSTRADOR (tamaño media carta: 5.5 × 8.5 pulgadas)
+       Todo se mide en milímetros (mm) para que salga igual al imprimir.
+       ========================================================= */
+
+    /* 1. VARIABLES: mismos colores que ../styles.css */
+    :root {
+      --fondo: #fbfaf7;
+      --blanco: #ffffff;
+      --tinta: #13212b;
+      --texto-suave: #44535e;
+      --principal: #2a5d9f;
+      --principal-oscuro: #1f4778;
+      --principal-claro: #e8eff8;
+      --borde: #e3e8e5;
+      --azul: #2a5d9f;
+      --fuente-titulos: "Fraunces", Georgia, serif;
+      --fuente-texto: "Inter", system-ui, sans-serif;
+    }
+
+    /* 2. TAMAÑO DE LA HOJA AL IMPRIMIR: media carta, sin márgenes de la impresora */
+    @page { size: 5.5in 8.5in; margin: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: #d9ddd9;           /* gris de "mesa" alrededor de la hoja (solo en pantalla) */
+      font-family: var(--fuente-texto);
+      color: var(--tinta);
+      /* Que la impresora SÍ imprima los fondos de color */
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    p, h1 { margin: 0; }
+
+    /* 3. BARRA DE HERRAMIENTAS (solo pantalla): imprimir y cambiar la dirección del QR */
+    .herramientas {
+      max-width: 5.5in;
+      margin: 24px auto 16px;
+      padding: 0 16px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px;
+      font-size: 14px;
+    }
+    .herramientas label { flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px; font-weight: 500; }
+    .herramientas input {
+      min-height: 44px; padding: 0 12px;
+      border: 1px solid #b7c1bc; border-radius: 10px;
+      font: inherit; font-weight: 400; background: #fff;
+    }
+    .boton-imprimir {
+      min-height: 44px; padding: 0 22px;
+      border: 0; border-radius: 999px;
+      background: var(--principal); color: #fff;
+      font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .boton-imprimir:hover { background: var(--principal-oscuro); }
+    .herramientas input:focus-visible,
+    .boton-imprimir:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+    /* 4. LA HOJA (el letrero en sí) */
+    .hoja {
+      width: 5.5in; height: 8.5in;
+      margin: 0 auto 32px;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(90% 45% at 50% 0%, var(--principal-claro) 0%, rgba(232, 239, 248, 0) 75%),
+        var(--fondo);
+      box-shadow: 0 20px 50px -20px rgba(19, 33, 43, .45);
+    }
+
+    /* 4a. Marca arriba */
+    .marca { margin-top: 16mm; display: flex; align-items: center; gap: 3mm; }
+    .marca__logo {
+      width: 11mm; height: 11mm;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--blanco); color: var(--principal);
+      border: .3mm solid var(--borde);
+    }
+    .marca__logo svg { width: 6.5mm; height: 6.5mm; }
+    .marca__nombre { font-family: var(--fuente-titulos); font-weight: 600; font-size: 15pt; }
+
+    /* 4b. Título: invita a TODOS (no "si te fue bien") y no ofrece nada a cambio */
+    .titulo { margin-top: 12mm; padding: 0 10mm; }
+    .titulo h1 {
+      font-family: var(--fuente-titulos); font-weight: 500;
+      font-size: 31pt; line-height: 1.05; letter-spacing: -.01em;
+    }
+    .titulo h1 em { display: block; font-style: italic; color: var(--principal); }
+
+    /* 4c. Tarjeta blanca con el código QR */
+    .tarjeta-qr {
+      margin-top: 11mm;
+      position: relative;
+      padding: 0;                     /* el propio SVG trae su margen blanco (zona de silencio) */
+      background: var(--blanco);
+      border-radius: 5mm;
+      box-shadow: 0 3mm 8mm -4mm rgba(19, 33, 43, .35);
+    }
+    /* Esquinas verdes decorativas alrededor del QR (como el visor de la cámara) */
+    .tarjeta-qr::before {
+      content: ""; position: absolute; inset: -3.5mm;
+      border-radius: 8mm;
+      border: .8mm solid var(--principal);
+      /* La máscara deja ver solo las 4 esquinas del borde (cuadros de 13 mm en cada esquina) */
+      -webkit-mask: conic-gradient(at 13mm 13mm, transparent 75%, #000 0) 0 0 / calc(100% - 13mm) calc(100% - 13mm);
+              mask: conic-gradient(at 13mm 13mm, transparent 75%, #000 0) 0 0 / calc(100% - 13mm) calc(100% - 13mm);
+    }
+    #codigoQR { width: 78mm; height: 78mm; display: block; border-radius: 5mm; overflow: hidden; } /* esquinas redondeadas */
+    #codigoQR svg { width: 100%; height: 100%; display: block; }
+
+    /* 4d. Instrucción corta */
+    .instruccion {
+      margin-top: 11mm;
+      display: flex; align-items: center; gap: 2.5mm;
+      font-weight: 600; font-size: 12pt; color: var(--tinta);
+    }
+    .instruccion svg { width: 6mm; height: 6mm; color: var(--principal); }
+
+    /* 4e. Lo que encuentras al escanear */
+    .opciones {
+      margin-top: 4.5mm;
+      display: flex; gap: 2.5mm;
+      padding: 0; list-style: none;
+    }
+    .opciones li {
+      display: flex; align-items: center; gap: 1.6mm;
+      padding: 1.6mm 3.2mm;
+      border: .3mm solid #cfd8d4; border-radius: 99mm;
+      background: var(--blanco);
+      font-size: 8.8pt; font-weight: 500; color: var(--texto-suave);
+    }
+    .opciones svg { width: 3.6mm; height: 3.6mm; color: var(--principal); }
+
+    /* 4f. Franja verde de abajo con la dirección web (por si la cámara no lee el QR) */
+    .franja {
+      margin-top: auto;
+      width: 100%;
+      padding: 5mm 10mm 6mm;
+      background: var(--principal);
+      color: #fff;
+      display: flex; flex-direction: column; gap: 1mm;
+    }
+    .franja__nombre { font-family: var(--fuente-titulos); font-weight: 500; font-size: 12.5pt; }
+    .franja__url { font-size: 8pt; color: #dbe6f4; letter-spacing: .02em; word-break: break-all; }
+
+    /* Aviso si la librería del QR no cargó (sin internet) */
+    .error-qr {
+      width: 78mm; height: 78mm;
+      display: grid; place-items: center; padding: 6mm;
+      font-size: 10pt; color: #a3321c;
+    }
+
+    /* 5. AL IMPRIMIR: solo la hoja, sin barra, sin sombra, sin fondo gris */
+    @media print {
+      body { background: none; }
+      .herramientas { display: none; }
+      /* En PDF/impresora la sombra difusa sale con rayitas: la cambiamos por un borde fino */
+      .tarjeta-qr { box-shadow: 0 0 0 .3mm var(--borde); }
+      /* Un pelito menos de alto para que el navegador no agregue una segunda hoja en blanco */
+      .hoja { margin: 0; box-shadow: none; height: calc(8.5in - 2px); break-after: avoid; }
+    }
+
+    /* 6. Pantallas angostas (celular): achicamos la vista previa para que no se salga */
+    @media screen and (max-width: 560px) {
+      .hoja { zoom: .66; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ BARRA (no sale impresa) ============ -->
+  <div class="herramientas">
+    <label>
+      Dirección a la que lleva el QR
+      <input type="url" id="campoUrl" spellcheck="false" autocomplete="off">
+    </label>
+    <button type="button" class="boton-imprimir" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <!-- ============ EL LETRERO ============ -->
+  <main class="hoja">
+    <div class="marca">
+      <span class="marca__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s2.9 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>
+      </span>
+      <p class="marca__nombre js-nombre">Sonríe Clínica Dental</p>
+    </div>
+
+    <div class="titulo">
+      <h1>¿Te atendimos hoy? <em>Cuéntanos cómo te fue</em></h1>
+    </div>
+
+    <div class="tarjeta-qr">
+      <!-- Aquí el código de abajo dibuja el QR (como SVG, para que salga nítido al imprimir) -->
+      <div id="codigoQR" role="img" aria-label="Código QR"></div>
+    </div>
+
+    <p class="instruccion">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+      Escanea con la cámara de tu celular
+    </p>
+
+    <ul class="opciones">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        Agenda tu próxima cita
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8z"/></svg>
+        Déjanos tu opinión en Google
+      </li>
+    </ul>
+
+    <div class="franja">
+      <p class="franja__nombre js-nombre">Sonríe Clínica Dental</p>
+      <p class="franja__url" id="textoUrl"></p>
+    </div>
+  </main>
+
+  <!-- Configuración compartida (para el nombre del consultorio) -->
+  <script src="../config.js?v=20261216g"></script>
+  <!-- Librería que calcula el QR: qrcode-generator 1.4.4 (Kazuhiko Arase, licencia MIT) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+  <script>
+    // =========================================================
+    // CÓDIGO DEL LETRERO
+    // =========================================================
+
+    // 1. Dirección por defecto de la mini página (cámbiala aquí si publicas en otro lado)
+    const URL_POR_DEFECTO = "https://noobmaster199.github.io/consultorio-dental/qr/";
+
+    // 2. Elegimos a qué dirección apunta el QR, en este orden:
+    //    a) si abres letrero.html?url=https://... usa esa
+    //    b) si el letrero ya está publicado en internet, usa la carpeta /qr/ de donde se abrió
+    //    c) si lo abres en tu compu (localhost o archivo), usa URL_POR_DEFECTO
+    function elegirUrl() {
+      const desdeParametro = new URLSearchParams(location.search).get("url");
+      if (desdeParametro) return desdeParametro;
+      const esLocal = location.protocol === "file:" ||
+        ["localhost", "127.0.0.1", ""].includes(location.hostname);
+      if (!esLocal) return new URL("./", location.href).href; // misma carpeta: .../qr/
+      return URL_POR_DEFECTO;
+    }
+
+    // 3. Ponemos el nombre del consultorio (de config.js)
+    const NOMBRE = (window.CONFIG && CONFIG.NOMBRE_CONSULTORIO) || "Sonríe Clínica Dental";
+    document.querySelectorAll(".js-nombre").forEach(function (el) { el.textContent = NOMBRE; });
+
+    // 4. Dibuja el QR como SVG. Usamos la librería solo para "calcular" qué cuadritos
+    //    van negros; el dibujo lo hacemos nosotros para controlar color y tamaño.
+    function dibujarQR(texto) {
+      const caja = document.getElementById("codigoQR");
+      // Texto visible bajo el QR, sin "https://" para que se lea más limpio
+      document.getElementById("textoUrl").textContent = texto.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      caja.setAttribute("aria-label", "Código QR que lleva a " + texto);
+
+      if (typeof qrcode !== "function") {
+        caja.innerHTML = '<p class="error-qr">No cargó el generador de QR. Revisa tu internet y recarga.</p>';
+        return;
+      }
+
+      // typeNumber 0 = la librería elige el tamaño; "M" = corrige hasta ~15 % de daño
+      const qr = qrcode(0, "M");
+      qr.addData(texto);
+      qr.make();
+
+      const n = qr.getModuleCount();   // cuántos cuadritos por lado
+      const margen = 4;                // "zona de silencio": 4 cuadritos blancos alrededor (lo pide la norma QR)
+      const total = n + margen * 2;
+
+      // Armamos un solo <path> con un cuadrito por cada módulo negro (más ligero que miles de <rect>)
+      let trazo = "";
+      for (let fila = 0; fila < n; fila++) {
+        for (let col = 0; col < n; col++) {
+          if (qr.isDark(fila, col)) trazo += "M" + (col + margen) + " " + (fila + margen) + "h1v1h-1z";
+        }
+      }
+      // shape-rendering="crispEdges": bordes nítidos, sin difuminado entre cuadritos
+      caja.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + total + '" shape-rendering="crispEdges">' +
+        '<rect width="100%" height="100%" fill="#fff"/>' +
+        '<path d="' + trazo + '" fill="#13212b"/></svg>';
+    }
+
+    // 5. Arranque: llenamos el campo con la URL elegida y redibujamos si la cambian
+    const campo = document.getElementById("campoUrl");
+    campo.value = elegirUrl();
+    dibujarQR(campo.value);
+    campo.addEventListener("input", function () {
+      if (campo.value.trim()) dibujarQR(campo.value.trim());
+    });
+  </script>
+</body>
+</html>

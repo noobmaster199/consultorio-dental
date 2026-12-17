@@ -407,6 +407,12 @@ address { font-style: normal; }
 /* Agenda: campo ancho, error y confirmación */
 .campos__ancho { grid-column: 1 / -1; }
 .resumen__nota--error { color: #b3261e; font-weight: 500; }
+/* Salida por WhatsApp cuando guardar falla o tarda demasiado */
+#btnSalidaWhatsApp { margin-top: 10px; width: 100%; }
+/* Mientras se guarda la cita (o ya se guardó), el formulario se ve "apagado"
+   y no responde: así nadie cambia el día a media espera */
+.agenda__pasos--bloqueado { opacity: .6; cursor: progress; }
+.agenda__pasos--bloqueado button, .agenda__pasos--bloqueado input, .agenda__pasos--bloqueado select { cursor: not-allowed; }
 .resumen__exito { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 18px; border-radius: 14px; background: #e9f6ef; color: #14532d; text-align: center; }
 .resumen__exito p { color: #2f5d43; font-size: .92rem; }
 .resumen__exito .boton { background: var(--blanco); }
@@ -495,3 +501,120 @@ address { font-style: normal; }
 }
 @media (max-width: 520px) { .botones .boton { flex: 1 1 100%; } }
 .captcha { margin-top: 16px; min-height: 65px; }
+/* Con la máscara de dientes lista, ya no se pinta toda la foto */
+.comparador--mascara .comparador__foto--antes { filter: none; }
+
+/* =========================================================
+   16. ANTICIPO (Mercado Pago)
+   ========================================================= */
+.resumen__anticipo dt { color: var(--durazno-texto); font-weight: 600; }
+.resumen__anticipo dd { color: var(--durazno-texto); }
+.aviso-pago { margin-bottom: 20px; padding: 16px 20px; border-radius: 16px; background: var(--principal-claro); border: 1px solid #c9d8ec; }
+.aviso-pago strong { display: block; font-size: 1.05rem; }
+.aviso-pago p { color: var(--texto-suave); }
+.aviso-pago--ok { background: #e9f6ef; border-color: #b9e2c8; }
+.aviso-pago--ok strong { color: #14532d; }
+.aviso-pago--error { background: var(--durazno-claro); border-color: #f6cbbb; }
+.aviso-pago--error strong { color: var(--durazno-texto); }
+
+/* =========================================================
+   17. AJUSTES DE LA REVISIÓN
+   ========================================================= */
+/* Texto solo para lectores de pantalla */
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Consentimiento */
+.acepto { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: .88rem; color: var(--texto-suave); cursor: pointer; }
+.acepto input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--principal); }
+/* Foco visible con buen contraste (antes el durazno no se veía) */
+.opcion:focus-visible, .dia:focus-visible, .hora:focus-visible, .faq summary:focus-visible,
+.boton:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--principal); outline-offset: 2px; }
+.campos input:focus-visible, .campos select:focus-visible { outline: 3px solid var(--principal); outline-offset: 1px; }
+/* WhatsApp flotante: se esconde sobre la agenda */
+.whatsapp-flotante { transition: opacity .2s, transform .2s; }
+.whatsapp-flotante--oculto { opacity: 0; transform: scale(.8); pointer-events: none; }
+
+/* Pie de página en columnas */
+.pie__columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-block: 36px 8px; font-size: .92rem; color: var(--texto-suave); }
+.pie__columnas strong { display: block; color: var(--tinta); margin-bottom: 6px; }
+.pie__columnas p { margin-bottom: 4px; }
+.pie__marca { font-family: var(--fuente-titulos); font-size: 1.2rem; }
+
+/* Encabezado: en pantallas medianas (laptops chicas, tablets) se usa el menú de hamburguesa
+   para que el logo y los botones no se partan en dos líneas */
+.menu a, .logo span { white-space: nowrap; }
+@media (min-width: 821px) and (max-width: 1100px) {
+  .menu-boton {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--blanco); cursor: pointer;
+  }
+  .menu-boton span { display: block; height: 2px; background: var(--tinta); border-radius: 2px; }
+  .menu {
+    display: none; position: absolute; left: 0; right: 0; top: 76px;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 32px 16px;
+    background: var(--fondo); border-bottom: 1px solid var(--borde);
+  }
+  .menu.abierto { display: flex; }
+  .menu a:not(.boton) { padding: 12px 0; border-bottom: 1px solid var(--borde); }
+  .menu .boton { margin-top: 12px; align-self: flex-start; }
+}
+
+/* Portada en celular: título más compacto y espacio para el botón flotante */
+@media (max-width: 520px) {
+  h1 { font-size: clamp(2rem, 7vw, 2.6rem); }
+  .portada { padding-bottom: 88px; }
+}
+
+/* Días: un difuminado a la derecha avisa que hay más días deslizando */
+.dias { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 40px; }
+.dias__pista { font-size: .82rem; color: var(--texto-suave); margin: -6px 0 10px; }
+
+/* --- Ajustes del gerente --- */
+/* Las flechas entre pasos se ocultan de verdad en pantallas chicas */
+@media (max-width: 900px) { .proceso__paso:not(:last-child)::after { display: none; } }
+/* Celular: servicios y "primera visita" más compactos para que la agenda llegue antes */
+@media (max-width: 520px) {
+  .tarjeta { padding: 20px; }
+  .tarjeta ul { display: none; }            /* la lista detallada sobra en celular: ya está la descripción */
+  .tarjeta__desc { margin-bottom: 4px; }
+  .proceso { gap: 10px; }
+  .proceso__paso { padding: 16px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .proceso__num { font-size: 1.5rem; }
+  .proceso__paso h3 { font-size: 1.1rem; }
+  .proceso__paso p { flex-basis: 100%; font-size: .92rem; }
+  .seccion { padding-block: 44px; }
+  .whatsapp-flotante { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+}
+
+/* =========================================================
+   17. LISTA DE ESPERA ("avísame si se libera un lugar")
+   Vive dentro del paso 3, debajo de las horas.
+   ========================================================= */
+.espera { margin-top: 16px; }
+/* Botón con forma de enlace: discreto cuando todavía hay horas libres */
+.espera__abrir {
+  font: inherit; font-size: .92rem; font-weight: 600; color: var(--principal);
+  background: none; border: 0; padding: 6px 0; cursor: pointer; text-align: left;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.espera__abrir:hover { color: var(--principal-oscuro); }
+/* Día lleno: el mismo botón se vuelve una tarjeta llamativa (es la salida principal) */
+.espera--lleno .espera__abrir {
+  width: 100%; padding: 14px 16px; border: 1.5px dashed var(--durazno); border-radius: 14px;
+  background: var(--durazno-claro); color: var(--durazno-texto); text-decoration: none;
+}
+.espera--lleno .espera__abrir:hover { border-style: solid; color: var(--durazno-texto); }
+.espera__abrir:focus-visible { outline: 3px solid var(--principal); outline-offset: 2px; }
+.espera__form { margin-top: 12px; padding: 18px; border-radius: 16px; background: var(--durazno-fondo); border: 1px solid #f3d9cf; }
+.espera__intro { font-size: .92rem; color: var(--texto-suave); margin-bottom: 14px; }
+.espera__intro strong { color: var(--tinta); }
+.espera__boton { width: 100%; margin-top: 16px; border: 0; cursor: pointer; font-family: inherit; }
+.espera__boton:disabled { background: #c5cfd9; cursor: not-allowed; transform: none; }
+.espera__nota { margin-top: 10px; font-size: .85rem; color: var(--texto-suave); text-align: center; }
+.espera__nota--error { color: #b3261e; font-weight: 500; }
+.espera__exito { margin-top: 12px; padding: 16px 18px; border-radius: 14px; background: #e9f6ef; color: #14532d; }
+.espera__exito p { color: #2f5d43; font-size: .92rem; }
+/* Dentro de la caja los campos nunca se salen (en 320 px el select empujaba hacia afuera) */
+.espera__form .campos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.espera__form .campos label { min-width: 0; }
+.espera__form .campos input, .espera__form .campos select { width: 100%; min-width: 0; }
+@media (max-width: 360px) { .espera__form { padding: 14px; } }

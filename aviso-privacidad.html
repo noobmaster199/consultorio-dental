@@ -4,20 +4,339 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aviso de privacidad | Sonríe Clínica Dental</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261216g">
+  <!--
+    BORRADOR (16 dic 2026). NO publicar con un cliente real sin revisión de un abogado.
+    - Busca "[" o <mark> para encontrar todo lo que falta llenar. Lista completa en la sección "Datos por completar".
+    - El RESPONSABLE de los datos es el consultorio (el dentista), NO el desarrollador de la página.
+    - Cuando ya esté revisado: borra el recuadro "BORRADOR", las secciones "Datos por completar",
+      "Notas para el abogado" y "Fuentes", y quita <meta name="robots" content="noindex">.
+  -->
+  <style>
+    /* Estilos solo de esta página (usan las variables de styles.css) */
+    .aviso { max-width: 780px; padding-inline: 16px; }
+    @media (min-width: 640px) { .aviso { padding-inline: 32px; } }
+    .aviso h1 { margin: 20px 0 8px; font-size: clamp(2.1rem, 7vw, 3.2rem); }
+    .aviso h2 { font-size: clamp(1.45rem, 5vw, 1.9rem); margin: 44px 0 12px; scroll-margin-top: 16px; }
+    .aviso h3 { font-size: 1.15rem; margin: 22px 0 8px; }
+    .aviso p, .aviso li { color: var(--texto-suave); overflow-wrap: anywhere; }
+    .aviso p + p { margin-top: 12px; }
+    .aviso ul, .aviso ol { padding-left: 22px; margin: 10px 0; }
+    .aviso li + li { margin-top: 6px; }
+    .aviso strong { color: var(--tinta); }
+    .aviso mark {
+      background: #fff1b8; color: #5a4300; padding: 0 4px; border-radius: 4px;
+      font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    }
+    .borrador {
+      border: 2px solid #c2410c; background: #fff4ed; color: #7c2d12;
+      border-radius: 14px; padding: 16px 18px; margin: 16px 0 8px;
+    }
+    .borrador strong { color: #7c2d12; display: block; font-size: 1.05rem; margin-bottom: 6px; letter-spacing: .02em; }
+    .borrador p { color: #7c2d12; }
+    .meta { font-size: .95rem; }
+    .indice {
+      background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+      padding: 16px 20px; margin: 24px 0 0;
+    }
+    .indice ol { margin: 8px 0 0; columns: 2 220px; column-gap: 28px; }
+    .indice li { break-inside: avoid; }
+    .caja {
+      background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
+      padding: 16px 18px; margin: 14px 0;
+    }
+    .caja--sensible { border-left: 5px solid #c2410c; }
+    .caja--simplificado { border: 2px dashed var(--principal); background: var(--principal-claro); }
+    .caja--simplificado p { color: var(--tinta); }
+    .tabla-envoltura { overflow-x: auto; margin: 12px 0; -webkit-overflow-scrolling: touch; }
+    .tabla { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 0; }
+    .tabla th, .tabla td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+    .tabla th { color: var(--tinta); font-weight: 600; background: var(--blanco); }
+    .tabla td { color: var(--texto-suave); overflow-wrap: anywhere; }
+    /* En celular la tabla se convierte en tarjetas */
+    @media (max-width: 620px) {
+      .tabla thead { display: none; }
+      .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+      .tabla tr { background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 6px 4px; margin-bottom: 12px; }
+      .tabla td { border: 0; padding: 6px 12px; }
+      .tabla td::before { content: attr(data-col); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta); font-weight: 600; }
+    }
+    .copiar { margin-top: 12px; border: 0; cursor: pointer; font: inherit; }
+    .nota-interna { border-top: 2px dashed var(--borde); margin-top: 56px; padding-top: 8px; }
+    .nota-interna h2 { color: #7c2d12; }
+    .pie-aviso { margin: 48px 0 0; font-size: .95rem; }
+  </style>
 </head>
 <body>
-  <main class="seccion contenedor" style="max-width: 760px">
+  <main class="seccion contenedor aviso">
     <p><a href="index.html">← Volver al inicio</a></p>
-    <h1 style="margin: 24px 0">Aviso de privacidad</h1>
-    <!--
-      IMPORTANTE: este texto es solo un marcador.
-      Antes de publicar la página de un cliente real, un abogado debe redactar el aviso de privacidad
-      conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
-      El responsable de los datos es el consultorio (tu cliente), no tú.
-    -->
-    <p class="texto-grande">[Aquí va el aviso de privacidad del consultorio, redactado o revisado por un abogado.]</p>
+
+    <!-- ============ RECUADRO DE BORRADOR (borrar al publicar) ============ -->
+    <div class="borrador" role="note">
+      <strong>BORRADOR · NO PUBLICAR TODAVÍA</strong>
+      <p>Este texto es un borrador de trabajo hecho para la página de demostración. <b>Un abogado debe revisarlo y aprobarlo antes de publicarse con un cliente real.</b> No es asesoría legal.</p>
+      <p>El <b>responsable</b> de los datos personales es el consultorio dental (el dentista o su empresa), no quien desarrolló la página. Todo lo marcado en <mark>amarillo</mark> debe completarse con los datos reales del consultorio.</p>
+    </div>
+
+    <h1>Aviso de privacidad integral</h1>
+    <p class="meta">Para pacientes y personas que agendan una cita en <mark>[NOMBRE COMERCIAL DEL CONSULTORIO]</mark> por esta página, por WhatsApp o en el consultorio.<br>
+      Última actualización: <mark>[FECHA DE ÚLTIMA ACTUALIZACIÓN]</mark></p>
+
+    <nav class="indice" aria-label="Contenido">
+      <strong>Contenido</strong>
+      <ol>
+        <li><a href="#responsable">Quién es el responsable</a></li>
+        <li><a href="#datos">Qué datos recabamos</a></li>
+        <li><a href="#finalidades">Para qué los usamos</a></li>
+        <li><a href="#consentimiento">Tu consentimiento</a></li>
+        <li><a href="#terceros">Quién más los trata</a></li>
+        <li><a href="#arco">Tus derechos ARCO</a></li>
+        <li><a href="#revocar">Revocar tu consentimiento</a></li>
+        <li><a href="#limitar">Limitar uso o divulgación</a></li>
+        <li><a href="#cookies">Cookies y tecnologías similares</a></li>
+        <li><a href="#conservacion">Cuánto tiempo los guardamos</a></li>
+        <li><a href="#cambios">Cambios a este aviso</a></li>
+        <li><a href="#autoridad">Autoridad</a></li>
+        <li><a href="#simplificado">Aviso simplificado</a></li>
+        <li><a href="#por-completar">Datos por completar</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="responsable">1. Quién es el responsable de tus datos</h2>
+    <p><mark>[NOMBRE DEL RESPONSABLE]</mark> (en adelante, “el consultorio”), que opera con el nombre comercial <mark>[NOMBRE COMERCIAL DEL CONSULTORIO]</mark>, con domicilio en <mark>[DOMICILIO]</mark>, es el responsable del uso y protección de tus datos personales, de acuerdo con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (publicada en el Diario Oficial de la Federación el 20 de marzo de 2025).</p>
+    <p>Para cualquier asunto sobre tus datos personales puedes contactar a <mark>[PERSONA O ÁREA QUE ATIENDE LAS SOLICITUDES]</mark> en <mark>[CORREO PARA DERECHOS ARCO]</mark> o al teléfono <mark>[TELÉFONO DEL CONSULTORIO]</mark>, en horario de <mark>[HORARIO DE ATENCIÓN DE SOLICITUDES]</mark>.</p>
+    <p>La empresa o persona que diseñó y da mantenimiento técnico a esta página solo actúa por cuenta del consultorio (ver sección 5); no decide para qué se usan tus datos.</p>
+
+    <!-- 2 -->
+    <h2 id="datos">2. Qué datos personales recabamos</h2>
+    <h3>Al agendar en esta página</h3>
+    <ul>
+      <li><strong>Identificación y contacto:</strong> nombre y número de WhatsApp (10 dígitos).</li>
+      <li><strong>Datos de la cita:</strong> día y hora elegidos, si es tu primera vez en el consultorio, y el estado de la cita (pendiente, confirmada, atendida, etc.).</li>
+      <li><strong>Motivo de la consulta o tratamiento elegido</strong> (por ejemplo: valoración, limpieza, resina, blanqueamiento, valoración de ortodoncia o “Tengo dolor (urgencia)”).</li>
+      <li><strong>Datos técnicos:</strong> dirección IP y una verificación automática de que no eres un robot (captcha). La IP se guarda un máximo de 24 horas para evitar abuso del formulario.</li>
+      <li><strong>Pago del anticipo</strong> (solo en tratamientos que lo piden): el consultorio recibe de Mercado Pago la confirmación y el monto del pago. <strong>No recibimos ni guardamos los datos de tu tarjeta</strong>: los capturas directamente en Mercado Pago.</li>
+    </ul>
+    <h3>En el consultorio</h3>
+    <p>Durante tu atención el personal de salud podrá recabar los datos que exige el expediente clínico (por ejemplo, antecedentes médicos y dentales, alergias, medicamentos, radiografías y fotografías clínicas) y, en su caso, datos de facturación. <mark>[AJUSTAR A LO QUE REALMENTE RECABA EL CONSULTORIO]</mark></p>
+
+    <div class="caja caja--sensible">
+      <p><strong>Datos personales sensibles.</strong> El motivo de tu consulta (incluido “Tengo dolor (urgencia)”), el tratamiento que eliges y toda la información de tu expediente clínico son <strong>datos sobre tu estado de salud</strong>, que la ley considera <strong>datos personales sensibles</strong>. Los tratamos con medidas de seguridad reforzadas y solo con tu consentimiento expreso (ver sección 4).</p>
+    </div>
+    <p><strong>Menores de edad:</strong> si agendas para una niña, niño o adolescente, debes ser su madre, padre o tutor, y los datos del menor se usarán solo para su atención. <mark>[CONFIRMAR CON EL ABOGADO EL MECANISMO DE CONSENTIMIENTO PARA MENORES]</mark></p>
+
+    <!-- 3 -->
+    <h2 id="finalidades">3. Para qué usamos tus datos</h2>
+    <h3>Finalidades primarias (necesarias para atenderte)</h3>
+    <ol>
+      <li>Apartar, confirmar, reprogramar o cancelar tu cita.</li>
+      <li>Contactarte por WhatsApp o por teléfono sobre tu cita (confirmación, recordatorio del día anterior, cambios de horario).</li>
+      <li>Avisar al personal del consultorio, mediante una notificación en su celular, que llegó una nueva cita.</li>
+      <li>Priorizar la atención si indicas que tienes dolor o una urgencia.</li>
+      <li>Cobrar y registrar el anticipo cuando el tratamiento lo pida.</li>
+      <li>Prestarte el servicio odontológico, integrar y conservar tu expediente clínico.</li>
+      <li>Proteger el formulario contra spam, robots y abusos.</li>
+      <li>Cumplir obligaciones legales (por ejemplo, sanitarias y fiscales) y atender requerimientos de autoridades.</li>
+    </ol>
+    <h3>Finalidades secundarias (opcionales)</h3>
+    <p><mark>[FINALIDADES SECUNDARIAS: CONFIRMAR O BORRAR ESTA PARTE]</mark> Solo si nos das tu permiso, también podríamos usar tu nombre y WhatsApp para:</p>
+    <ul>
+      <li>Enviarte recordatorios de revisiones o limpiezas periódicas.</li>
+      <li>Enviarte promociones o información de nuevos servicios del consultorio.</li>
+      <li>Pedirte tu opinión sobre la atención recibida.</li>
+    </ul>
+    <p><strong>Cómo negarte:</strong> estas finalidades no son necesarias para atenderte; negarte no afecta tu cita ni tu tratamiento. Puedes decir que no en cualquier momento escribiendo “NO DESEO MENSAJES” por WhatsApp al <mark>[WHATSAPP DEL CONSULTORIO]</mark> o un correo a <mark>[CORREO PARA DERECHOS ARCO]</mark>. <mark>[SI SE CONSERVAN ESTAS FINALIDADES, AGREGAR AL FORMULARIO UNA CASILLA APARTE, DESMARCADA, PARA ACEPTARLAS]</mark></p>
+    <p>No vendemos tus datos ni los usamos para publicidad de terceros.</p>
+
+    <!-- 4 -->
+    <h2 id="consentimiento">4. Tu consentimiento para datos sensibles</h2>
+    <p>Como el motivo de tu consulta es un dato de salud, necesitamos tu <strong>consentimiento expreso</strong>. En esta página lo das al marcar la casilla <em>“Acepto el aviso de privacidad y que usen mis datos (incluido el motivo de mi consulta) solo para agendar y atender mi cita”</em> antes de apartar. Si no la marcas, no podemos guardar tu cita en línea; puedes agendar llamando al <mark>[TELÉFONO DEL CONSULTORIO]</mark>.</p>
+    <p>En tu primera visita te pediremos ratificar este consentimiento por escrito, con tu firma, para el tratamiento de los datos de tu expediente clínico. <mark>[CONFIRMAR CON EL ABOGADO: LA LEY PIDE CONSENTIMIENTO EXPRESO Y POR ESCRITO PARA DATOS SENSIBLES]</mark></p>
+
+    <!-- 5 -->
+    <h2 id="terceros">5. Quién más trata tus datos</h2>
+    <h3>Encargados (proveedores que trabajan por cuenta del consultorio)</h3>
+    <p>Para que la página funcione usamos los siguientes proveedores tecnológicos. Ellos tratan tus datos solo para prestarnos su servicio y bajo nuestras instrucciones. Algunos guardan o procesan datos en servidores fuera de México (por ejemplo, en Estados Unidos).</p>
+    <div class="tabla-envoltura">
+      <table class="tabla">
+        <thead><tr><th>Proveedor</th><th>Para qué</th><th>Qué datos</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-col="Proveedor"><strong>Supabase</strong> (base de datos y funciones en la nube)</td>
+            <td data-col="Para qué">Guardar tu cita, validarla y enviar avisos al personal. Región del servidor: <mark>[REGIÓN DEL SERVIDOR DE SUPABASE]</mark>.</td>
+            <td data-col="Qué datos">Nombre, WhatsApp, tratamiento o motivo, día y hora, primera vez, estado de la cita, notas del personal, IP (máx. 24 h).</td>
+          </tr>
+          <tr>
+            <td data-col="Proveedor"><strong>Cloudflare</strong> (captcha Turnstile)</td>
+            <td data-col="Para qué">Comprobar que quien agenda es una persona y no un robot.</td>
+            <td data-col="Qué datos">IP, datos técnicos del navegador y del dispositivo. No recibe tu nombre ni tu motivo.</td>
+          </tr>
+          <tr>
+            <td data-col="Proveedor"><strong><mark>[PROVEEDOR DE HOSTING]</mark></strong> (por ejemplo, Cloudflare Pages)</td>
+            <td data-col="Para qué">Mostrar esta página en internet.</td>
+            <td data-col="Qué datos">IP y datos técnicos de la visita (registros del servidor).</td>
+          </tr>
+          <tr>
+            <td data-col="Proveedor"><strong>Servicios de notificaciones del navegador</strong> (Google, Apple o Mozilla, según el celular del personal)</td>
+            <td data-col="Para qué">Entregar al celular del personal el aviso de “Nueva cita”.</td>
+            <td data-col="Qué datos">Nombre, tratamiento, día y hora de la cita, enviados cifrados.</td>
+          </tr>
+          <tr>
+            <td data-col="Proveedor"><strong>jsDelivr</strong> y <strong>Google Fonts</strong></td>
+            <td data-col="Para qué">Cargar programas y tipografías que usa la página.</td>
+            <td data-col="Qué datos">IP y datos técnicos del navegador. No reciben datos del formulario.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Servicios de terceros que usas directamente</h3>
+    <ul>
+      <li><strong>Mercado Pago</strong>: si tu tratamiento pide anticipo, te llevamos a su página para pagar. Mercado Pago recibe el concepto (“Anticipo: [tratamiento]”), el monto y un número de referencia de la cita, y trata tus datos de pago conforme a su propio aviso de privacidad.</li>
+      <li><strong>WhatsApp (Meta)</strong>: si nos escribes o te escribimos por WhatsApp, el contenido de los mensajes (que puede incluir tu nombre, tu tratamiento y la fecha de tu cita) viaja por los servicios de WhatsApp conforme a sus propios términos y aviso de privacidad.</li>
+      <li><strong>Google Maps</strong>: la sección “Ubicación” muestra un mapa de Google. Al cargarlo, Google puede recibir tu IP y usar cookies conforme a su propia política.</li>
+    </ul>
+
+    <h3>Transferencias</h3>
+    <p>No transferimos tus datos a otras personas o empresas para que los usen con fines propios, salvo en los casos que la ley permite sin tu consentimiento, por ejemplo:</p>
+    <ul>
+      <li>a otros profesionales de la salud o laboratorios dentales cuando sea necesario para tu diagnóstico o tratamiento;</li>
+      <li>a autoridades competentes que lo requieran conforme a la ley o por orden judicial;</li>
+      <li>cuando sea necesario para reconocer, ejercer o defender un derecho en un proceso judicial.</li>
+    </ul>
+    <p><mark>[AGREGAR AQUÍ CUALQUIER OTRA TRANSFERENCIA REAL, POR EJEMPLO A ASEGURADORAS O CONVENIOS]</mark></p>
+
+    <!-- 6 -->
+    <h2 id="arco">6. Tus derechos ARCO</h2>
+    <p>Tienes derecho a <strong>Acceder</strong> a tus datos, <strong>Rectificarlos</strong> si son inexactos o están incompletos, <strong>Cancelarlos</strong> (pedir que se eliminen) y <strong>Oponerte</strong> a su uso por una causa legítima. Estos son los derechos ARCO.</p>
+    <h3>Cómo pedirlo</h3>
+    <p>Envía tu solicitud a <mark>[CORREO PARA DERECHOS ARCO]</mark> o entrégala por escrito en <mark>[DOMICILIO]</mark>. Debe incluir:</p>
+    <ol>
+      <li>Tu nombre y un medio para responderte (correo o WhatsApp).</li>
+      <li>Una copia de tu identificación oficial o, si actúa otra persona por ti, el documento que acredite su representación.</li>
+      <li>Qué derecho quieres ejercer y sobre qué datos (no es necesario en una solicitud de acceso).</li>
+      <li>Cualquier dato que nos ayude a localizar tu información (por ejemplo, la fecha aproximada de tu cita).</li>
+      <li>Si pides una rectificación, indica la corrección y, si aplica, un documento que la respalde.</li>
+    </ol>
+    <h3>Plazos</h3>
+    <p>Te responderemos en un máximo de <strong>20 días</strong> desde que recibamos tu solicitud (plazo que puede ampliarse una sola vez por un periodo igual, avisándote). Si la solicitud procede, la haremos efectiva dentro de los <strong>15 días</strong> siguientes a nuestra respuesta.</p>
+    <p>El trámite es <strong>gratuito</strong>. Solo podrían cobrarse costos de copias o envío; si nos das un medio electrónico, la entrega no tiene costo.</p>
+    <p><strong>Ojo:</strong> la ley permite que un profesional de la salud conserve los datos del expediente clínico cuando son necesarios para tu atención, por lo que algunas solicitudes de cancelación pueden no proceder respecto de ese expediente. Si es el caso, te explicaremos el motivo.</p>
+
+    <!-- 7 -->
+    <h2 id="revocar">7. Cómo revocar tu consentimiento</h2>
+    <p>Puedes retirar en cualquier momento el consentimiento que nos diste, por el mismo medio y con los mismos requisitos de la sección 6. Te responderemos en los mismos plazos. La revocación no tiene efectos hacia atrás y, si es sobre datos necesarios para atenderte, puede impedir que continuemos tu cita o tratamiento; también puede no proceder cuando la ley nos obliga a conservar ciertos datos.</p>
+
+    <!-- 8 -->
+    <h2 id="limitar">8. Cómo limitar el uso o divulgación de tus datos</h2>
+    <ul>
+      <li>Para dejar de recibir recordatorios opcionales o promociones, escribe “NO DESEO MENSAJES” por WhatsApp al <mark>[WHATSAPP DEL CONSULTORIO]</mark> o a <mark>[CORREO PARA DERECHOS ARCO]</mark>. Te registraremos en una lista interna de personas que no desean esos mensajes.</li>
+      <li>Puedes agendar sin usar la página (por teléfono o en persona) si no quieres que tus datos pasen por los servicios descritos en la sección 5.</li>
+      <li>Puedes evitar que Google Maps se cargue no desplazándote a la sección “Ubicación” o bloqueándolo en tu navegador.</li>
+    </ul>
+
+    <!-- 9 -->
+    <h2 id="cookies">9. Cookies y tecnologías similares</h2>
+    <p>La página del consultorio <strong>no usa cookies propias de publicidad ni de seguimiento</strong> y no tiene herramientas de analítica. Sí intervienen estas tecnologías:</p>
+    <ul>
+      <li><strong>Captcha de Cloudflare (Turnstile):</strong> analiza datos técnicos de tu navegador y tu IP para distinguir personas de robots. Es necesario para enviar el formulario.</li>
+      <li><strong>Mapa de Google:</strong> al cargarse, Google puede colocar cookies o leer datos de tu navegador según su propia política.</li>
+      <li><strong>Almacenamiento local del navegador:</strong> la sección privada del personal del consultorio guarda en el navegador su sesión iniciada y el permiso de notificaciones. La parte pública de la página no guarda tus datos del formulario en tu navegador.</li>
+    </ul>
+    <p>Puedes borrar o bloquear cookies y datos de sitios desde la configuración de tu navegador; si bloqueas el captcha, no podrás agendar en línea, pero sí por teléfono o WhatsApp.</p>
+
+    <!-- 10 -->
+    <h2 id="conservacion">10. Cuánto tiempo guardamos tus datos</h2>
+    <ul>
+      <li><strong>Citas que no se atendieron o se cancelaron:</strong> <mark>[PLAZO DE CONSERVACIÓN DE CITAS NO ATENDIDAS]</mark>, y después se eliminan.</li>
+      <li><strong>Expediente clínico:</strong> el tiempo que señalen las normas sanitarias aplicables. <mark>[CONFIRMAR PLAZO CON EL ABOGADO]</mark></li>
+      <li><strong>Dirección IP del formulario:</strong> se borra automáticamente después de 24 horas.</li>
+    </ul>
+    <p>Usamos medidas de seguridad administrativas, técnicas y físicas: por ejemplo, solo el personal autorizado del consultorio puede ver las citas, con usuario y contraseña, y el público no puede consultar nombres ni teléfonos de otras personas.</p>
+
+    <!-- 11 -->
+    <h2 id="cambios">11. Cambios a este aviso</h2>
+    <p>Este aviso puede cambiar por nuevas leyes, por cambios en nuestros servicios o proveedores, o por otras causas. Publicaremos cualquier cambio en esta misma página (<mark>[URL DEL AVISO INTEGRAL]</mark>) con su nueva fecha de actualización y, si el cambio implica nuevas finalidades o datos sensibles, te pediremos de nuevo tu consentimiento. También tendrás el aviso vigente a tu disposición en la recepción del consultorio.</p>
+
+    <!-- 12 -->
+    <h2 id="autoridad">12. Autoridad ante la que puedes acudir</h2>
+    <p>Si consideras que tu derecho a la protección de datos personales fue vulnerado, o no estás conforme con la respuesta a tu solicitud ARCO, puedes acudir ante la <strong>Secretaría Anticorrupción y Buen Gobierno</strong> del Gobierno de México, autoridad que vigila el cumplimiento de la ley desde 2025 (antes lo hacía el INAI). La solicitud de protección de derechos debe presentarse dentro de los <strong>15 días</strong> siguientes a que recibas nuestra respuesta o, si no te respondemos, una vez vencido el plazo para hacerlo.</p>
+
+    <p class="pie-aviso"><strong>Última actualización:</strong> <mark>[FECHA DE ÚLTIMA ACTUALIZACIÓN]</mark></p>
+
+    <!-- ============ AVISO SIMPLIFICADO ============ -->
+    <h2 id="simplificado">Aviso de privacidad simplificado</h2>
+    <p class="meta">Para poner junto al formulario de la agenda (arriba de la casilla de consentimiento).</p>
+    <div class="caja caja--simplificado">
+      <p id="textoSimplificado"><mark>[NOMBRE DEL RESPONSABLE]</mark>, con domicilio en <mark>[DOMICILIO]</mark>, es responsable de tus datos. Usaremos tu nombre, tu WhatsApp, si eres paciente nuevo y el motivo de tu consulta (dato de salud, considerado sensible) para agendar, confirmar y atender tu cita y, si aplica, cobrar el anticipo. No los usamos para promociones sin tu permiso. Para limitar su uso o ejercer tus derechos ARCO escribe a <mark>[CORREO PARA DERECHOS ARCO]</mark>. Aviso completo: <mark>[URL DEL AVISO INTEGRAL]</mark>.</p>
+      <button type="button" class="boton boton--primario copiar" id="btnCopiar">Copiar texto</button>
+    </div>
+
+    <!-- ============ SOLO PARA EL EQUIPO: borrar al publicar ============ -->
+    <section class="nota-interna" aria-labelledby="por-completar">
+      <h2 id="por-completar">Datos por completar</h2>
+      <p>Reemplaza cada marcador en todo el documento (búscalo con Ctrl+F incluyendo los corchetes):</p>
+      <ul>
+        <li><mark>[NOMBRE DEL RESPONSABLE]</mark>: nombre completo del dentista (persona física) o razón social de su empresa.</li>
+        <li><mark>[NOMBRE COMERCIAL DEL CONSULTORIO]</mark>: por ejemplo, “Sonríe Clínica Dental”.</li>
+        <li><mark>[DOMICILIO]</mark>: calle, número, colonia, código postal, municipio y estado.</li>
+        <li><mark>[PERSONA O ÁREA QUE ATIENDE LAS SOLICITUDES]</mark></li>
+        <li><mark>[CORREO PARA DERECHOS ARCO]</mark>: un correo del consultorio que alguien revise.</li>
+        <li><mark>[TELÉFONO DEL CONSULTORIO]</mark> y <mark>[WHATSAPP DEL CONSULTORIO]</mark></li>
+        <li><mark>[HORARIO DE ATENCIÓN DE SOLICITUDES]</mark></li>
+        <li><mark>[URL DEL AVISO INTEGRAL]</mark>: dirección final de esta página en el dominio del cliente.</li>
+        <li><mark>[PROVEEDOR DE HOSTING]</mark>: con clientes, Cloudflare Pages (GitHub Pages no permite uso comercial).</li>
+        <li><mark>[REGIÓN DEL SERVIDOR DE SUPABASE]</mark>: en Supabase, Project Settings → General.</li>
+        <li><mark>[PLAZO DE CONSERVACIÓN DE CITAS NO ATENDIDAS]</mark></li>
+        <li><mark>[FECHA DE ÚLTIMA ACTUALIZACIÓN]</mark></li>
+        <li><mark>[AJUSTAR A LO QUE REALMENTE RECABA EL CONSULTORIO]</mark>, <mark>[FINALIDADES SECUNDARIAS…]</mark>, <mark>[AGREGAR AQUÍ CUALQUIER OTRA TRANSFERENCIA…]</mark> y los marcadores “CONFIRMAR CON EL ABOGADO”.</li>
+      </ul>
+
+      <h2>Notas para el abogado</h2>
+      <ol>
+        <li><strong>Consentimiento de datos sensibles (art. 8):</strong> la ley pide consentimiento expreso y por escrito (firma autógrafa, firma electrónica o mecanismo de autenticación). ¿Basta la casilla web o hay que ratificar con firma en la primera visita, o quitar el motivo de la consulta del formulario?</li>
+        <li><strong>Menores:</strong> hay una minuta aprobada por el Senado (20 oct 2026) que reforma los arts. 8, 12 y 16 sobre datos de menores; aún no vigente. Revisar su avance.</li>
+        <li><strong>Proveedores en el extranjero:</strong> confirmar que son “encargados” (remisión) y no transferencias, y si conviene firmar o aceptar sus contratos de tratamiento de datos.</li>
+        <li><strong>Mercado Pago y WhatsApp:</strong> ¿son responsables independientes o encargados?</li>
+        <li><strong>Reglamento:</strong> verificar si ya se publicó el reglamento de la nueva ley (Transitorio Décimo Segundo: 90 días) y si exige más elementos en el aviso (p. ej., transferencias).</li>
+        <li><strong>Plazos:</strong> confirmar si los 20 y 15 días son hábiles y el plazo de conservación del expediente clínico.</li>
+        <li><strong>Autoridad:</strong> agregar el medio oficial vigente para presentar solicitudes ante la Secretaría.</li>
+        <li><strong>Notificaciones:</strong> el aviso al celular del personal incluye nombre y tratamiento; valorar si se reduce a “Nueva cita”.</li>
+      </ol>
+
+      <h2>Fuentes</h2>
+      <p>Consultadas el 16 de diciembre de 2026:</p>
+      <ul>
+        <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf" target="_blank" rel="noopener">LFPDPPP, texto vigente (Cámara de Diputados; DOF 20-03-2025, última reforma DOF 14-11-2025)</a></li>
+        <li><a href="https://www.diputados.gob.mx/LeyesBiblio/ref/lfpdppp.htm" target="_blank" rel="noopener">Historial de reformas de la LFPDPPP (Cámara de Diputados)</a></li>
+        <li><a href="https://www.diputados.gob.mx/LeyesBiblio/senclave/66/CS-LXVI-III-1P-19/01_minuta_a3_19_27ct26.pdf" target="_blank" rel="noopener">Minuta del Senado sobre datos de menores (20-10-2026)</a></li>
+        <li><a href="https://www.garrigues.com/es_ES/noticia/mexico-nueva-ley-federal-proteccion-datos-personales-posesion-particulares-introduce" target="_blank" rel="noopener">Garrigues: novedades de la nueva LFPDPPP</a></li>
+        <li><a href="https://kpmg.com/mx/es/tendencias/2025/04/flash-nueva-ley-federal-de-proteccion-de-datos-personales-en-posesion-de-los-particulares.html" target="_blank" rel="noopener">KPMG México: flash sobre la nueva LFPDPPP</a></li>
+        <li><a href="https://idconline.mx/corporativo/2025/04/02/que-asumio-la-secretaria-anticorrupcion-tras-la-desaparicion-del-inai" target="_blank" rel="noopener">IDC Online: qué asumió la Secretaría Anticorrupción tras el INAI</a></li>
+      </ul>
+    </section>
   </main>
+
+  <script>
+    // Botón "Copiar texto" del aviso simplificado (si el navegador no lo permite, no pasa nada)
+    (function () {
+      var boton = document.getElementById("btnCopiar");
+      var texto = document.getElementById("textoSimplificado");
+      if (!boton || !texto) return;
+      boton.addEventListener("click", function () {
+        try {
+          navigator.clipboard.writeText(texto.innerText).then(function () {
+            boton.textContent = "¡Copiado!";
+            setTimeout(function () { boton.textContent = "Copiar texto"; }, 2000);
+          }, function () { boton.textContent = "Selecciona y copia a mano"; });
+        } catch (e) { boton.textContent = "Selecciona y copia a mano"; }
+      });
+    })();
+  </script>
 </body>
 </html>

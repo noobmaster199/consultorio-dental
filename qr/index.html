@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover: usa toda la pantalla del iPhone (incluida la zona del "notch") -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sonríe Clínica Dental · Bienvenido</title>
+  <meta name="description" content="Agenda tu cita o cuéntanos cómo te fue en Sonríe Clínica Dental.">
+  <!-- Esta página solo la abre quien escanea el letrero: no hace falta que Google la muestre -->
+  <meta name="robots" content="noindex">
+  <!-- Color de la barra del navegador en el celular (mismo verde del sitio) -->
+  <meta name="theme-color" content="#0f6b5c">
+  <!-- Mismas fuentes que la página principal (Fraunces para títulos, Inter para texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="qr.css?v=20261216a">
+</head>
+<body>
+  <main class="qr">
+
+    <!-- ============ 1. MARCA: logo + nombre del consultorio ============ -->
+    <header class="marca">
+      <!-- El mismo diente (SVG) que usa el encabezado de la página principal -->
+      <span class="marca__logo" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s2.9 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>
+      </span>
+      <!-- js-nombre: qr.js cambia este texto por CONFIG.NOMBRE_CONSULTORIO -->
+      <p class="marca__nombre js-nombre">Sonríe Clínica Dental</p>
+    </header>
+
+    <!-- ============ 2. SALUDO ============ -->
+    <section class="saludo">
+      <h1>Gracias por visitarnos</h1>
+      <p>¿Qué te gustaría hacer?</p>
+    </section>
+
+    <!-- ============ 3. LAS DOS ACCIONES PRINCIPALES ============ -->
+    <!-- Son enlaces (<a>) con aspecto de botón: así el celular los abre directo -->
+    <nav class="acciones" aria-label="Acciones principales">
+
+      <!-- Acción 1: agendar. Lleva a la agenda de la página principal -->
+      <a class="accion accion--principal" href="../index.html#agenda">
+        <span class="accion__icono" aria-hidden="true">
+          <!-- Ícono de calendario -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 14v4M10 16h4"/></svg>
+        </span>
+        <span class="accion__texto">
+          <strong>Agendar mi cita</strong>
+          <span>Elige día y hora en un minuto</span>
+        </span>
+        <span class="accion__flecha" aria-hidden="true">→</span>
+      </a>
+
+      <!-- Acción 2: reseña en Google. qr.js pone la dirección real (CONFIG.GOOGLE_RESENA_URL).
+           IMPORTANTE: el texto invita a TODOS los pacientes por igual. No ofrecemos
+           regalos ni descuentos a cambio, ni pedimos "solo si te fue bien":
+           eso lo prohíben las políticas de Google y la Ley Federal de Protección al Consumidor. -->
+      <a class="accion accion--resena js-resena" href="https://www.google.com/maps" target="_blank" rel="noopener">
+        <span class="accion__icono" aria-hidden="true">
+          <!-- Ícono de estrella -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8z"/></svg>
+        </span>
+        <span class="accion__texto">
+          <strong>Dejar una reseña en Google</strong>
+          <span>Cuéntanos con honestidad</span>
+        </span>
+        <span class="accion__flecha" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <!-- Nota breve bajo los botones: explica para qué sirve la reseña, sin presionar -->
+    <p class="nota">Tu opinión, sea cual sea, nos ayuda a mejorar y orienta a otros pacientes.</p>
+
+    <!-- ============ 4. CONTACTO (opcional y discreto) ============ -->
+    <div class="contacto">
+      <p class="contacto__titulo">¿Tienes una duda?</p>
+      <div class="contacto__botones">
+        <!-- qr.js arma el enlace de WhatsApp con CONFIG.NUMERO_WHATSAPP -->
+        <a class="mini js-whatsapp" href="#" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp
+        </a>
+        <!-- tel: abre la app de llamadas. qr.js usa CONFIG.TELEFONO si existe -->
+        <a class="mini js-llamar" href="tel:+524490000000">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+          Llamar
+        </a>
+      </div>
+    </div>
+
+    <!-- ============ 5. PIE ============ -->
+    <footer class="pie">
+      <p class="js-direccion"></p>
+      <a href="../index.html">Ver la página completa</a>
+    </footer>
+  </main>
+
+  <!-- Primero la configuración compartida (la misma de la página y del panel), luego el código de esta página -->
+  <script src="../config.js?v=20261216g"></script>
+  <script src="qr.js?v=20261216a"></script>
+</body>
+</html>

@@ -133,3 +133,49 @@ p { margin: 0; }
   .cifra__num { font-size: 1.6rem; }
   .cita { grid-template-columns: 56px minmax(0, 1fr); }
 }
+.cita__nota { grid-column: 2; font-size: .85rem; color: var(--durazno-texto); background: var(--durazno-claro); padding: 6px 10px; border-radius: 10px; }
+
+/* ---------- Herramientas, ventanas, bloqueos y reporte ---------- */
+.herramientas { display: flex; flex-wrap: wrap; gap: 8px; }
+.herramientas .btn { flex: 1 1 auto; }
+.bloque-panel { margin-top: 8px; }
+.bloqueos { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bloqueos li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: var(--blanco); border: 1px dashed var(--borde); border-radius: 14px; font-size: .9rem; }
+.reporte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+.reporte div { background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; font-size: .8rem; color: var(--suave); }
+@media (max-width: 520px) { .reporte { grid-template-columns: 1fr 1fr; } }
+.ventana { border: 0; border-radius: 22px; padding: 0; width: min(440px, calc(100% - 32px)); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); }
+.ventana::backdrop { background: rgba(19,33,43,.45); }
+.ventana form { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.ventana h2 { font-size: 1.4rem; }
+.ventana label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 500; }
+.ventana input, .ventana select { font: inherit; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--borde); border-radius: 12px; background: var(--blanco); }
+.ventana input:focus-visible, .ventana select:focus-visible { outline: 3px solid var(--principal); outline-offset: 1px; }
+.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ventana__ayuda { color: var(--suave); font-size: .9rem; margin-top: -6px; }
+.ventana__error { color: var(--rojo); font-size: .88rem; min-height: 1.1em; }
+.ventana__botones { display: flex; justify-content: flex-end; gap: 8px; }
+/* Foco visible con buen contraste */
+.btn:focus-visible { outline: 3px solid var(--principal); }
+.login input:focus-visible { outline: 3px solid var(--principal); outline-offset: 1px; }
+
+/* ---------- Lista de espera y revisiones ---------- */
+.espera-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.espera-item { background: var(--blanco); border: 1px solid var(--borde); border-radius: 18px; padding: 14px 16px; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; }
+.espera-item--avisado { background: var(--gris-claro); }
+/* Número en la fila (1.º, 2.º...) o meses desde la última visita */
+.espera-item__lugar { grid-row: span 2; align-self: start; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; background: var(--durazno-claro); color: var(--durazno-texto); font-family: var(--fuente-titulos); font-size: 1.3rem; line-height: 1.05; }
+.espera-item__lugar small { font-family: var(--fuente-texto); font-size: .66rem; }
+.espera-item__datos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.espera-item__datos .cita__nombre { overflow-wrap: anywhere; }
+.espera-item__detalle { flex-basis: 100%; font-size: .86rem; color: var(--suave); }
+.espera-item__detalle a { color: inherit; }
+.espera-item__acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--gris-claro); }
+.espera-item__acciones .btn { min-height: 38px; padding: 0 14px; font-size: .85rem; }
+.espera-item__sin { font-size: .85rem; color: var(--suave); }
+.ayuda-lista { font-size: .88rem; color: var(--suave); margin: 2px 4px 0; }
+.ventana .espera-lista { max-height: 55vh; overflow-y: auto; }
+@media (max-width: 420px) {
+  .espera-item { grid-template-columns: 40px minmax(0, 1fr); padding: 12px; }
+  .espera-item__acciones .btn { flex: 1 1 auto; }
+}

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Título y descripción: es lo que aparece en Google. Cámbialos por los del cliente. -->
   <title>Sonríe Clínica Dental | Dentista en Aguascalientes</title>
-  <meta name="description" content="Consultorio dental en Aguascalientes. Limpiezas, resinas, ortodoncia y blanqueamiento. Agenda tu valoración por WhatsApp.">
+  <meta name="description" content="Consultorio dental en Aguascalientes. Limpiezas, resinas, ortodoncia y blanqueamiento. Aparta tu valoración en línea, con el precio claro desde el inicio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261216g">
 </head>
 <body>
 
@@ -28,7 +28,6 @@
 
       <nav class="menu" id="menu">
         <a href="#servicios">Servicios</a>
-        <a href="#agenda">Agenda</a>
         <a href="#doctora">La doctora</a>
         <a href="#precios">Precios</a>
         <a href="#preguntas">Preguntas</a>
@@ -43,16 +42,16 @@
     <section class="portada contenedor" id="inicio">
       <div class="portada__texto">
         <p class="etiqueta">Consultorio dental en Aguascalientes</p>
-        <h1>Una sonrisa sana, sin miedo y sin sorpresas en el precio</h1>
+        <h1>Tu dentista en Aguascalientes, con el precio claro desde la primera cita</h1>
         <p class="texto-grande">Limpiezas, resinas, ortodoncia y blanqueamiento con atención personal. Te decimos el costo antes de empezar.</p>
         <div class="botones">
-          <a href="#agenda" class="boton boton--primario boton--grande">Agenda tu cita en línea</a>
+          <a href="#agenda" class="boton boton--primario boton--grande">Aparta tu valoración</a>
           <!-- tel: abre la app de llamadas en el celular. Pon el número con lada, sin espacios. -->
           <a href="tel:+524490000000" class="boton boton--borde boton--grande">Llamar 449 000 0000</a>
         </div>
         <ul class="datos-rapidos">
-          <li>Cédula profesional 1234567</li>
-          <li>6 meses sin intereses</li>
+          <li>Cirujana Dentista · Universidad (ejemplo) · Céd. 1234567</li>
+          <li>Meses sin intereses con tarjetas participantes</li>
           <li>Lunes a sábado</li>
         </ul>
       </div>
@@ -62,7 +61,7 @@
         <img src="https://images.unsplash.com/photo-1643660526741-094639fbe53a?fm=jpg&q=70&w=1200&fit=crop" alt="Sala de consultorio dental con sillón y equipo" class="foto foto--portada">
         <div class="flotante flotante--arriba">
           <strong>Te contestamos por WhatsApp</strong>
-          <span>En menos de 1 hora</span>
+          <span>Normalmente en menos de 1 hora, en horario de consultorio</span>
         </div>
         <div class="flotante flotante--abajo">
           <strong>Valoración</strong>
@@ -76,14 +75,14 @@
     <section class="seccion seccion--blanca" id="servicios">
       <div class="contenedor">
         <h2>Servicios</h2>
-        <p class="subtitulo">Organizados para que encuentres rápido lo que necesitas.</p>
+        <p class="subtitulo">Desde una limpieza hasta tu ortodoncia completa.</p>
         <div class="rejilla">
           <article class="tarjeta">
             <span class="tarjeta__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.5 1 5.5 2.5 5.5S9.5 17 12 17s2.9 4 4.5 4 2.1-3 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></span>
             <h3>Odontología general</h3>
             <p class="tarjeta__desc">Prevención y cuidado del día a día para mantener tu boca sana.</p>
             <ul><li>Limpieza dental</li><li>Resinas</li><li>Extracciones</li><li>Valoración</li></ul>
-            <p class="tarjeta__precio"><span>Valoración desde</span> <strong>$400</strong></p>
+            <p class="tarjeta__precio"><span>Valoración</span> <strong>$400</strong></p>
             <a href="#" class="boton boton--suave js-servicio" data-servicio="odontología general">Agendar este servicio</a>
           </article>
           <article class="tarjeta">
@@ -99,10 +98,41 @@
             <h3>Ortodoncia y restauración</h3>
             <p class="tarjeta__desc">Alinea tus dientes y recupera piezas dañadas o perdidas.</p>
             <ul><li>Brackets</li><li>Alineadores</li><li>Coronas</li><li>Endodoncia</li></ul>
-            <p class="tarjeta__precio"><span>Valoración desde</span> <strong>$400</strong></p>
+            <p class="tarjeta__precio"><span>Valoración</span> <strong>$400</strong></p>
             <a href="#" class="boton boton--suave js-servicio" data-servicio="ortodoncia o restauración">Agendar este servicio</a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIMERA VISITA ============ -->
+    <section class="seccion seccion--blanca" id="primera-visita">
+      <div class="contenedor">
+        <p class="sobretitulo">Paso a paso</p>
+        <h2>Así es tu primera visita</h2>
+        <p class="subtitulo">Sabes qué va a pasar y cuánto cuesta antes de empezar cualquier tratamiento.</p>
+        <ol class="proceso">
+          <li class="proceso__paso">
+            <span class="proceso__num">01</span>
+            <h3>Agendas</h3>
+            <p>Eliges día y hora aquí abajo, en un minuto. Te confirmamos por WhatsApp.</p>
+          </li>
+          <li class="proceso__paso">
+            <span class="proceso__num">02</span>
+            <h3>Valoración</h3>
+            <p>La doctora revisa tu boca, toma fotos y, si hace falta, radiografías.</p>
+          </li>
+          <li class="proceso__paso">
+            <span class="proceso__num">03</span>
+            <h3>Plan y presupuesto</h3>
+            <p>Te explicamos las opciones y te damos el costo por escrito. Tú decides.</p>
+          </li>
+          <li class="proceso__paso">
+            <span class="proceso__num">04</span>
+            <h3>Tratamiento y seguimiento</h3>
+            <p>Empezamos cuando estés listo y te recordamos tus citas de revisión.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -115,6 +145,24 @@
         <h2>Aparta tu cita en 1 minuto</h2>
         <p class="subtitulo">Elige tratamiento, día y hora. Te confirmamos por WhatsApp.</p>
 
+        <!-- Aparece al regresar de Mercado Pago -->
+        <div class="aviso-pago" id="avisoPago" role="status" hidden><strong></strong><p></p></div>
+
+        <!-- Solo aparece si hay llaves pero no cargó la base de datos -->
+        <div class="aviso-pago aviso-pago--error" id="agendaCaida" role="alert" hidden>
+          <strong>La agenda en línea no está disponible en este momento</strong>
+          <p>Escríbenos por WhatsApp y te damos el primer horario libre.</p>
+        </div>
+        <!-- Solo se ve si el navegador tiene JavaScript apagado: sin él la agenda no puede funcionar -->
+        <noscript>
+          <div class="aviso-pago aviso-pago--error">
+            <strong>Para apartar en línea, activa JavaScript en tu navegador</strong>
+            <p>O <a href="https://wa.me/524492637672?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20dental." target="_blank" rel="noopener">escríbenos por WhatsApp</a> y te damos el primer horario libre.</p>
+          </div>
+        </noscript>
+        <!-- Lo que leen los lectores de pantalla (invisible) -->
+        <p class="solo-lector" id="anuncio" aria-live="assertive"></p>
+
         <div class="agenda__caja">
           <form class="agenda__pasos" id="formAgenda" novalidate>
             <!-- Paso 1 -->
@@ -126,6 +174,7 @@
             <!-- Paso 2 -->
             <fieldset class="paso">
               <legend><span class="paso__num">2</span>Elige el día</legend>
+              <p class="dias__pista">Desliza para ver más días →</p>
               <div class="dias" id="opcDia"></div>
             </fieldset>
 
@@ -134,13 +183,45 @@
               <legend><span class="paso__num">3</span>Elige la hora</legend>
               <p class="paso__ayuda" id="ayudaHora">Primero elige un día.</p>
               <div class="horas" id="opcHora"></div>
+
+              <!-- LISTA DE ESPERA: aparece cuando el día elegido está lleno (o ya hay horas
+                   ocupadas). El paciente deja nombre y WhatsApp; si alguien cancela, la doctora
+                   le escribe. NO aparta nada: solo lo pone en la fila de ese día. -->
+              <div class="espera" id="esperaCaja" hidden>
+                <button type="button" class="espera__abrir" id="btnEspera" aria-expanded="false" aria-controls="esperaForm">Avísame si se libera un lugar ese día</button>
+                <div class="espera__form" id="esperaForm" hidden>
+                  <p class="espera__intro" id="esperaIntro"></p>
+                  <div class="campos">
+                    <label class="campos__ancho">Hora que prefieres
+                      <select id="esperaHora"><option value="">Cualquier hora</option></select>
+                    </label>
+                    <label>Nombre<input type="text" id="esperaNombre" autocomplete="name" maxlength="80" placeholder="Ej. María González"></label>
+                    <label>WhatsApp (10 dígitos)<input type="tel" id="esperaTelefono" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 449 123 4567"></label>
+                  </div>
+                  <!-- El mismo consentimiento que la cita (la ley pide permiso expreso) -->
+                  <label class="acepto">
+                    <input type="checkbox" id="esperaAcepto">
+                    <span>Acepto el <a href="aviso-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y que usen mis datos solo para avisarme si se libera un lugar y agendar mi cita.</span>
+                  </label>
+                  <!-- Captcha propio de la lista de espera (cada verificación sirve una sola vez) -->
+                  <div id="captchaEspera" class="captcha" hidden></div>
+                  <button type="button" class="boton boton--primario espera__boton" id="btnAnotarEspera" disabled>Anotarme en la lista de espera</button>
+                  <p class="espera__nota" id="esperaNota" aria-live="polite"></p>
+                  <!-- Salida por WhatsApp si no se pudo anotar (internet lento, servidor caído) -->
+                  <a href="https://wa.me/52XXXXXXXXXX" class="boton boton--borde espera__boton" id="esperaWhatsApp" target="_blank" rel="noopener" hidden>Pedirlo por WhatsApp</a>
+                </div>
+                <div class="espera__exito" id="esperaExito" role="status" hidden>
+                  <strong>¡Listo, ya estás en la lista!</strong>
+                  <p id="esperaExitoTexto"></p>
+                </div>
+              </div>
             </fieldset>
 
             <!-- Paso 4 -->
             <fieldset class="paso">
               <legend><span class="paso__num">4</span>Tus datos</legend>
               <div class="campos">
-                <label>Nombre<input type="text" id="campoNombre" autocomplete="name" placeholder="Ej. María González"></label>
+                <label>Nombre<input type="text" id="campoNombre" autocomplete="name" maxlength="80" placeholder="Ej. María González"></label>
                 <label>WhatsApp (10 dígitos)<input type="tel" id="campoTelefono" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 449 123 4567"></label>
                 <!-- Trampa para bots: invisible para personas -->
                 <label class="trampa" aria-hidden="true">Sitio web<input type="text" id="campoSitio" tabindex="-1" autocomplete="off"></label>
@@ -148,27 +229,35 @@
                   <select id="campoPrimera"><option>Sí, es mi primera vez</option><option>No, ya soy paciente</option></select>
                 </label>
               </div>
+              <!-- Consentimiento: la ley pide permiso expreso para datos de salud -->
+              <label class="acepto">
+                <input type="checkbox" id="campoAcepto">
+                <span>Acepto el <a href="aviso-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a> y que usen mis datos (incluido el motivo de mi consulta) solo para agendar y atender mi cita.</span>
+              </label>
               <!-- Captcha de Cloudflare: aquí aparece la casilla "verificar que eres humano" -->
               <div id="captcha" class="captcha"></div>
             </fieldset>
           </form>
 
           <!-- Resumen que se va llenando -->
-          <aside class="resumen" aria-live="polite">
+          <aside class="resumen">
             <h3>Tu cita</h3>
             <dl>
               <div><dt>Tratamiento</dt><dd id="resTratamiento">—</dd></div>
               <div><dt>Día</dt><dd id="resDia">—</dd></div>
               <div><dt>Hora</dt><dd id="resHora">—</dd></div>
               <div><dt>Duración aprox.</dt><dd id="resDuracion">—</dd></div>
-              <div><dt>Precio desde</dt><dd id="resPrecio">—</dd></div>
+              <div><dt>Precio</dt><dd id="resPrecio">—</dd></div>
+              <div id="filaAnticipo" class="resumen__anticipo" hidden><dt>Anticipo para apartar</dt><dd id="resAnticipo"></dd></div>
             </dl>
             <button type="button" class="boton boton--primario boton--grande resumen__boton" id="btnConfirmar" disabled>Apartar mi cita</button>
             <p class="resumen__nota" id="notaFalta">Te falta: tratamiento, día, hora, nombre y WhatsApp.</p>
+            <!-- Salida de emergencia: aparece si guardar tarda demasiado (internet muy lento) -->
+            <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20dental." class="boton boton--borde" id="btnSalidaWhatsApp" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
             <!-- Aparece cuando la cita se guardó en la base de datos -->
-            <div class="resumen__exito" id="citaExito" hidden>
-              <strong>¡Tu cita quedó apartada!</strong>
-              <p>Te confirmamos por WhatsApp. Si quieres, avísanos tú también.</p>
+            <div class="resumen__exito" id="citaExito" role="status" aria-live="polite" hidden>
+              <strong>¡Listo, tu horario está apartado!</strong>
+              <p>La doctora te lo confirma por WhatsApp en su siguiente horario de atención. Si quieres, mándanos tú también un mensaje.</p>
               <a href="#" class="boton boton--borde" id="btnAvisarWhatsApp" target="_blank" rel="noopener">Mandar mensaje por WhatsApp</a>
               <button type="button" class="enlace" id="btnOtraCita">Agendar otra cita</button>
             </div>
@@ -183,7 +272,7 @@
     <section class="seccion contenedor doctora" id="doctora">
       <div class="doctora__lado">
         <!-- Foto de ejemplo: SoyBreno en Unsplash (licencia gratuita de Unsplash). Para un cliente real, usa una foto de la doctora. -->
-        <img src="https://images.unsplash.com/photo-1681939282781-341ac4f61996?fm=jpg&q=70&w=700&fit=crop" alt="Dentista revisando los dientes de una paciente" class="doctora__foto">
+        <img src="https://images.unsplash.com/photo-1681939282781-341ac4f61996?fm=jpg&q=70&w=700&fit=crop" loading="lazy" decoding="async" alt="Dentista revisando los dientes de una paciente" class="doctora__foto">
         <dl class="doctora__cifras">
           <div><dt>Años de experiencia</dt><dd>10+</dd></div>
           <div><dt>Especialidad</dt><dd>Estética</dd></div>
@@ -194,7 +283,7 @@
         <p class="sobretitulo">Quién te atiende</p>
         <h2>Dra. Laura Méndez Ríos</h2>
         <p class="doctora__titulo">Cirujana Dentista · Especialista en Odontología Estética y Restauradora</p>
-        <p class="texto-grande">Atiende personalmente a cada paciente, desde la valoración hasta el seguimiento. Su enfoque: explicarte tus opciones con claridad, cuidar tu comodidad y darte resultados naturales que duren.</p>
+        <p class="texto-grande">Te atiende personalmente desde la valoración hasta el seguimiento. Te explica cada opción con calma y te da el presupuesto por escrito antes de empezar.</p>
 
         <div class="doctora__bloques">
           <div class="bloque">
@@ -218,8 +307,8 @@
         </div>
 
         <div class="insignias">
-          <span>Cédula profesional 1234567</span>
-          <span>Cédula de especialidad 7654321</span>
+          <span>Cirujana Dentista · Universidad (ejemplo) · Cédula profesional 1234567</span>
+          <span>Especialidad · Universidad (ejemplo) · Cédula 7654321</span>
         </div>
         <p class="doctora__nota">Datos de ejemplo. Puedes verificar las cédulas reales en el Registro Nacional de Profesionistas de la SEP.</p>
       </div>
@@ -236,40 +325,40 @@
           <figure class="caso">
             <!-- Comparador: arrastra la barra. "antes" usa la misma foto con un filtro (SIMULACIÓN).
                  Con un cliente real: dos fotos reales (antes y después) del mismo paciente, con su autorización. -->
-            <div class="comparador" style="--pos: 50%">
-              <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa con dientes blancos, después" class="comparador__foto">
+            <div class="comparador" style="--pos: 50%" data-boca="0.62 0.42 0.26 0.16">
+              <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" loading="lazy" decoding="async" alt="Sonrisa con dientes blancos, después" class="comparador__foto">
               <div class="comparador__antes" aria-hidden="true">
-                <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" alt="" class="comparador__foto comparador__foto--antes">
+                <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?fm=jpg&q=70&w=800&fit=crop" loading="lazy" decoding="async" alt="" class="comparador__foto comparador__foto--antes">
               </div>
               <span class="comparador__etiqueta comparador__etiqueta--antes">Antes</span>
               <span class="comparador__etiqueta comparador__etiqueta--despues">Después</span>
               <div class="comparador__linea" aria-hidden="true"><span class="comparador__manija">‹ ›</span></div>
               <input type="range" min="0" max="100" value="50" class="comparador__control" aria-label="Comparar antes y después: Blanqueamiento">
             </div>
-            <figcaption><strong>Blanqueamiento</strong><span>Varios tonos más claros en una sola sesión.</span></figcaption>
+            <figcaption><strong>Blanqueamiento</strong><span>Aclara el tono de tus dientes. El resultado depende de cada caso.</span></figcaption>
           </figure>
           <figure class="caso">
             <!-- Comparador: arrastra la barra. "antes" usa la misma foto con un filtro (SIMULACIÓN).
                  Con un cliente real: dos fotos reales (antes y después) del mismo paciente, con su autorización. -->
-            <div class="comparador" style="--pos: 50%">
-              <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" alt="Sonrisa de una mujer, después" class="comparador__foto">
+            <div class="comparador" style="--pos: 50%" data-boca="0.47 0.44 0.52 0.42">
+              <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" loading="lazy" decoding="async" alt="Sonrisa de una mujer, después" class="comparador__foto">
               <div class="comparador__antes" aria-hidden="true">
-                <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" alt="" class="comparador__foto comparador__foto--antes">
+                <img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?fm=jpg&q=70&w=800&fit=crop" loading="lazy" decoding="async" alt="" class="comparador__foto comparador__foto--antes">
               </div>
               <span class="comparador__etiqueta comparador__etiqueta--antes">Antes</span>
               <span class="comparador__etiqueta comparador__etiqueta--despues">Después</span>
               <div class="comparador__linea" aria-hidden="true"><span class="comparador__manija">‹ ›</span></div>
               <input type="range" min="0" max="100" value="50" class="comparador__control" aria-label="Comparar antes y después: Carillas">
             </div>
-            <figcaption><strong>Carillas</strong><span>Forma y color uniformes, con aspecto natural.</span></figcaption>
+            <figcaption><strong>Carillas</strong><span>Forma y color más uniformes. El resultado depende de cada caso.</span></figcaption>
           </figure>
           <figure class="caso">
             <!-- Comparador: arrastra la barra. "antes" usa la misma foto con un filtro (SIMULACIÓN).
                  Con un cliente real: dos fotos reales (antes y después) del mismo paciente, con su autorización. -->
-            <div class="comparador" style="--pos: 50%">
-              <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" alt="Mujer con alineadores transparentes, después" class="comparador__foto">
+            <div class="comparador" style="--pos: 50%" data-boca="0.55 0.39 0.17 0.12">
+              <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" loading="lazy" decoding="async" alt="Mujer con alineadores transparentes, después" class="comparador__foto">
               <div class="comparador__antes" aria-hidden="true">
-                <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" alt="" class="comparador__foto comparador__foto--antes">
+                <img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?fm=jpg&q=70&w=800&fit=crop" loading="lazy" decoding="async" alt="" class="comparador__foto comparador__foto--antes">
               </div>
               <span class="comparador__etiqueta comparador__etiqueta--antes">Antes</span>
               <span class="comparador__etiqueta comparador__etiqueta--despues">Después</span>
@@ -295,7 +384,7 @@
         <div class="calificacion">
           <span class="calificacion__numero">4.9</span>
           <div>
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
             <span>Ejemplo · 128 reseñas en Google</span>
           </div>
         </div>
@@ -303,17 +392,17 @@
       <div class="rejilla">
         <blockquote class="resena">
           <div class="resena__autor"><span class="avatar">M</span><div><cite>María G.</cite><span>Hace 2 semanas</span></div></div>
-          <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+          <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
           <p>Me explicaron todo antes de empezar y el precio fue el mismo que me dijeron. Muy recomendable.</p>
         </blockquote>
         <blockquote class="resena">
           <div class="resena__autor"><span class="avatar avatar--azul">J</span><div><cite>Jorge R.</cite><span>Hace 1 mes</span></div></div>
-          <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+          <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
           <p>Le tenía miedo al dentista y aquí me sentí tranquilo. Agendé por WhatsApp en minutos.</p>
         </blockquote>
         <blockquote class="resena">
           <div class="resena__autor"><span class="avatar">A</span><div><cite>Ana L.</cite><span>Hace 3 meses</span></div></div>
-          <div class="estrellas" aria-label="4 de 5 estrellas">★★★★<span class="estrella-vacia">★</span></div>
+          <div class="estrellas" role="img" aria-label="4 de 5 estrellas">★★★★<span class="estrella-vacia">★</span></div>
           <p>Buena atención y consultorio muy limpio. Me hice limpieza y blanqueamiento.</p>
         </blockquote>
       </div>
@@ -325,7 +414,7 @@
         <div>
           <h2>Precios claros</h2>
           <p class="texto-grande">Precios de referencia. El costo final se confirma en tu valoración, antes de cualquier tratamiento.</p>
-          <p>Efectivo, tarjeta y transferencia. 6 meses sin intereses con tarjetas participantes.</p>
+          <p>Efectivo, tarjeta y transferencia. Meses sin intereses con tarjetas participantes (pregunta condiciones en tu valoración).</p>
         </div>
         <ul class="lista-precios">
           <li><span>Valoración</span><strong>$400</strong></li>
@@ -355,44 +444,13 @@
         loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
 
-    <!-- ============ PRIMERA VISITA ============ -->
-    <section class="seccion seccion--blanca" id="primera-visita">
-      <div class="contenedor">
-        <p class="sobretitulo">Sin sorpresas</p>
-        <h2>Así es tu primera visita</h2>
-        <p class="subtitulo">Sabes qué va a pasar y cuánto cuesta antes de empezar cualquier tratamiento.</p>
-        <ol class="proceso">
-          <li class="proceso__paso">
-            <span class="proceso__num">01</span>
-            <h3>Agendas</h3>
-            <p>Eliges día y hora aquí mismo y te confirmamos por WhatsApp.</p>
-          </li>
-          <li class="proceso__paso">
-            <span class="proceso__num">02</span>
-            <h3>Valoración</h3>
-            <p>La doctora revisa tu boca, toma fotos y, si hace falta, radiografías.</p>
-          </li>
-          <li class="proceso__paso">
-            <span class="proceso__num">03</span>
-            <h3>Plan y presupuesto</h3>
-            <p>Te explicamos las opciones y te damos el costo por escrito. Tú decides.</p>
-          </li>
-          <li class="proceso__paso">
-            <span class="proceso__num">04</span>
-            <h3>Tratamiento y seguimiento</h3>
-            <p>Empezamos cuando estés listo y te recordamos tus citas de revisión.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- ============ PREGUNTAS FRECUENTES ============ -->
     <!-- <details> abre y cierra solo, sin JavaScript. -->
     <section class="seccion contenedor faq" id="preguntas">
       <div class="faq__intro">
         <h2>Preguntas frecuentes</h2>
         <p class="subtitulo">¿No encuentras tu duda? Escríbenos por WhatsApp.</p>
-        <a href="#" class="boton boton--borde js-whatsapp">Preguntar por WhatsApp</a>
+        <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20dental." class="boton boton--borde js-whatsapp" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
       </div>
       <div class="faq__lista">
         <details>
@@ -409,7 +467,7 @@
         </details>
         <details>
           <summary>¿Puedo pagar a meses?</summary>
-          <p>Sí, 6 meses sin intereses con tarjetas participantes. También aceptamos efectivo y transferencia.</p>
+          <p>Sí, meses sin intereses con tarjetas participantes; te decimos plazos y monto mínimo en tu valoración. También aceptamos efectivo y transferencia.</p>
         </details>
         <details>
           <summary>¿Cuánto dura un tratamiento de ortodoncia?</summary>
@@ -426,29 +484,48 @@
     <section class="contenedor">
       <div class="llamado">
         <div>
-          <h2>Tu próxima sonrisa empieza aquí</h2>
-          <p>Elige tu horario en un minuto. Sin llamadas, sin esperas.</p>
+          <h2>¿Te late esta semana?</h2>
+          <p>Escoge tu horario en un minuto. Si prefieres, también te atendemos por teléfono.</p>
         </div>
-        <a href="#agenda" class="boton boton--blanco boton--grande">Agendar mi cita</a>
+        <a href="#agenda" class="boton boton--blanco boton--grande">Apartar mi horario</a>
       </div>
     </section>
   </main>
 
   <footer class="pie">
+    <div class="contenedor pie__columnas">
+      <div>
+        <strong class="pie__marca">Sonríe Clínica Dental</strong>
+        <p>Av. de la Sonrisa 123, Col. Ejemplo, Aguascalientes, Ags.</p>
+        <p><a href="tel:+524490000000">449 000 0000</a> · <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20dental." class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+      <div>
+        <strong>Horario</strong>
+        <p>Lunes a viernes: 9:00 a 19:00</p>
+        <p>Sábado: 9:00 a 14:00</p>
+      </div>
+      <div>
+        <strong>Información</strong>
+        <p><a href="aviso-privacidad.html">Aviso de privacidad</a></p>
+        <p>Responsable sanitario: Dra. Laura Méndez Ríos · Cirujana Dentista · Universidad (ejemplo) · Cédula 1234567</p>
+      </div>
+    </div>
     <div class="contenedor pie__fila">
-      <span>© <span id="anio"></span> Sonríe Clínica Dental · Responsable sanitario: Dra. Laura Méndez Ríos · Cédula 1234567 · Sitio de demostración: negocio y datos ficticios</span>
-      <span class="pie__enlaces"><a href="aviso-privacidad.html">Aviso de privacidad</a><a href="panel/">Acceso consultorio</a></span>
+      <span>© <span id="anio"></span> Sonríe Clínica Dental · Sitio de demostración: negocio y datos ficticios</span>
     </div>
   </footer>
 
   <!-- Botón flotante de WhatsApp (siempre visible) -->
-  <a href="#" class="whatsapp-flotante js-whatsapp" aria-label="Escribir por WhatsApp">
+  <!-- Los enlaces de WhatsApp ya traen la dirección completa en el HTML: así funcionan aunque
+       el navegador tenga JavaScript apagado. script.js la vuelve a escribir con el número de config.js.
+       ⚠️ Al poner el número real en config.js, cámbialo TAMBIÉN aquí (busca "52XXXXXXXXXX" en este archivo). -->
+  <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20dental." class="whatsapp-flotante js-whatsapp" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
     <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg>
   </a>
 
   <!-- Librería oficial de Supabase (base de datos). Versión fija. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js?v=20261216g"></script>
+  <script src="script.js?v=20261216g"></script>
 </body>
 </html>

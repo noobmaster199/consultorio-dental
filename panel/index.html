@@ -15,9 +15,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="panel.css?v=20261216g">
 </head>
 <body>
+
+  <!-- ============ SIN CONEXIÓN (hay llaves pero no cargó la base de datos) ============ -->
+  <main class="login" id="pantallaCaido" hidden>
+    <div class="login__caja">
+      <img src="icono.svg" alt="" width="56" height="56" class="login__icono">
+      <h1>Sin conexión</h1>
+      <p class="login__sub">No pudimos conectar con la agenda. Revisa tu internet e intenta de nuevo.</p>
+      <button class="btn btn--primario btn--ancho" onclick="location.reload()">Reintentar</button>
+    </div>
+  </main>
 
   <!-- ============ PANTALLA 1: INICIAR SESIÓN ============ -->
   <main class="login" id="pantallaLogin" hidden>
@@ -67,15 +77,98 @@
       </section>
 
       <!-- Pestañas -->
+      <!-- Herramientas del consultorio -->
+      <div class="herramientas">
+        <button class="btn btn--primario" id="btnNuevaCita">＋ Agregar cita</button>
+        <button class="btn btn--borde" id="btnBloquear">Bloquear día u hora</button>
+        <button class="btn btn--borde" id="btnRecordatorios">Recordatorios de mañana</button>
+      </div>
+
       <nav class="pestanas" role="tablist">
-        <button role="tab" class="pestana activa" data-vista="hoy" aria-selected="true">Hoy</button>
-        <button role="tab" class="pestana" data-vista="manana" aria-selected="false">Mañana</button>
-        <button role="tab" class="pestana" data-vista="proximas" aria-selected="false">Próximas</button>
-        <button role="tab" class="pestana" data-vista="pendientes" aria-selected="false">Por confirmar <span class="burbuja" id="burbujaPendientes" hidden></span></button>
+        <button role="tab" class="pestana activa" data-vista="hoy" aria-selected="true" aria-controls="lista">Hoy</button>
+        <button role="tab" class="pestana" data-vista="manana" aria-selected="false" aria-controls="lista">Mañana</button>
+        <button role="tab" class="pestana" data-vista="proximas" aria-selected="false" aria-controls="lista">Próximas</button>
+        <button role="tab" class="pestana" data-vista="pendientes" aria-selected="false" aria-controls="lista">Por confirmar <span class="burbuja" id="burbujaPendientes" hidden></span></button>
+        <!-- Quién espera un lugar (lo dejan desde la página cuando un día está lleno) -->
+        <button role="tab" class="pestana" data-vista="espera" aria-selected="false" aria-controls="lista">Lista de espera <span class="burbuja" id="burbujaEspera" hidden></span></button>
+        <!-- Pacientes que ya deben venir a su revisión de 6 meses -->
+        <button role="tab" class="pestana" data-vista="revisiones" aria-selected="false" aria-controls="lista">Revisiones <span class="burbuja" id="burbujaRevisiones" hidden></span></button>
       </nav>
 
-      <section class="lista" id="lista" aria-live="polite"></section>
+      <section class="lista" id="lista" role="tabpanel" aria-live="polite"></section>
+
+      <!-- Bloqueos próximos -->
+      <section class="bloque-panel" id="seccionBloqueos" hidden>
+        <h2 class="grupo">Días y horas bloqueados</h2>
+        <ul class="bloqueos" id="listaBloqueos"></ul>
+      </section>
+
+      <!-- Reporte del mes: lo que justifica la mensualidad -->
+      <section class="bloque-panel">
+        <h2 class="grupo" id="tituloReporte">Este mes</h2>
+        <div class="reporte">
+          <div><span class="cifra__num" id="repWeb">0</span><span>citas por la página</span></div>
+          <div><span class="cifra__num" id="repAtendidas">0</span><span>atendidas</span></div>
+          <div><span class="cifra__num" id="repFaltas">0</span><span>no asistieron</span></div>
+          <div><span class="cifra__num" id="repCanceladas">0</span><span>canceladas</span></div>
+        </div>
+      </section>
     </div>
+
+    <!-- Ventana: agregar cita a mano (las que llegan por teléfono) -->
+    <dialog class="ventana" id="ventanaCita">
+      <form method="dialog" id="formCita">
+        <h2>Agregar cita</h2>
+        <label>Nombre<input id="ncNombre" required minlength="2" maxlength="80"></label>
+        <label>Teléfono (10 dígitos)<input id="ncTelefono" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label>
+        <label>Tratamiento<input id="ncTratamiento" required minlength="2" maxlength="60" list="listaTratamientos" placeholder="Ej. Limpieza dental"></label>
+        <datalist id="listaTratamientos">
+          <option>Valoración</option><option>Limpieza dental</option><option>Resina</option>
+          <option>Blanqueamiento</option><option>Valoración de ortodoncia</option><option>Atención de urgencia</option>
+        </datalist>
+        <div class="fila2">
+          <label>Fecha<input id="ncFecha" type="date" required></label>
+          <label>Hora<input id="ncHora" type="time" required step="900"></label>
+        </div>
+        <p class="ventana__error" id="ncError" role="alert"></p>
+        <div class="ventana__botones">
+          <button type="button" class="btn btn--fantasma" data-cerrar>Cancelar</button>
+          <button type="submit" class="btn btn--primario" value="ok">Guardar cita</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Ventana: al cancelar una cita, quién espera ese lugar (en orden de llegada) -->
+    <dialog class="ventana" id="ventanaEspera">
+      <form method="dialog">
+        <h2>Se liberó un lugar</h2>
+        <p class="ventana__ayuda" id="veTexto"></p>
+        <ol class="espera-lista" id="veLista"></ol>
+        <div class="ventana__botones">
+          <button type="button" class="btn btn--primario" data-cerrar>Listo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Ventana: bloquear día u hora -->
+    <dialog class="ventana" id="ventanaBloqueo">
+      <form method="dialog" id="formBloqueo">
+        <h2>Bloquear día u hora</h2>
+        <p class="ventana__ayuda">Los pacientes no podrán apartar en ese horario.</p>
+        <label>Fecha<input id="blFecha" type="date" required></label>
+        <label>Hora<select id="blHora">
+          <option value="">Todo el día</option>
+          <option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+          <option>13:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
+        </select></label>
+        <label>Motivo (opcional)<input id="blMotivo" maxlength="80" placeholder="Vacaciones, congreso, comida…"></label>
+        <p class="ventana__error" id="blError" role="alert"></p>
+        <div class="ventana__botones">
+          <button type="button" class="btn btn--fantasma" data-cerrar>Cancelar</button>
+          <button type="submit" class="btn btn--primario" value="ok">Bloquear</button>
+        </div>
+      </form>
+    </dialog>
   </div>
 
   <!-- Mensaje flotante -->
@@ -83,7 +176,7 @@
 
   <!-- Librería oficial de Supabase. Versión fija. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="../config.js"></script>
-  <script src="panel.js"></script>
+  <script src="../config.js?v=20261216g"></script>
+  <script src="panel.js?v=20261216g"></script>
 </body>
 </html>

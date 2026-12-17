@@ -1,0 +1,176 @@
+/* =========================================================
+   PÁGINA DEL QR (la que abre el paciente al escanear el letrero)
+   Pensada 100% para celular. Los colores son los mismos de ../styles.css
+   ========================================================= */
+
+/* 1. VARIABLES: copia de los colores del sitio principal */
+:root {
+  --fondo: #fbfaf7;
+  --blanco: #ffffff;
+  --tinta: #13212b;
+  --texto-suave: #44535e;
+  --principal: #2a5d9f;
+  --principal-oscuro: #1f4778;
+  --principal-claro: #e8eff8;
+  --borde: #e3e8e5;
+  --azul: #2a5d9f;
+  --estrella: #f4b400;
+  --radio: 20px;
+  --fuente-titulos: "Fraunces", Georgia, serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+}
+
+/* 2. BASE */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh; /* dvh: alto real de la pantalla del celular (sin la barra del navegador) */
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  line-height: 1.5;
+  /* Fondo crema con un brillo verde muy suave arriba (solo CSS, no pesa nada) */
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--principal-claro) 0%, rgba(232, 239, 248, 0) 70%),
+    var(--fondo);
+}
+p { margin: 0; }
+h1 { margin: 0; }
+
+/* Foco visible para quien navega con teclado o lector de pantalla */
+a:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* 3. CONTENEDOR: una columna angosta, centrada */
+.qr {
+  max-width: 440px;
+  margin: 0 auto;
+  /* env(safe-area-inset-...): deja espacio en iPhones con "notch" o barra de inicio */
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* 4. MARCA (logo + nombre) */
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca__logo {
+  width: 52px; height: 52px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--principal);
+  border: 1px solid var(--borde);
+  box-shadow: 0 6px 16px -8px rgba(15, 107, 92, .45);
+}
+.marca__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* 5. SALUDO */
+.saludo { display: flex; flex-direction: column; gap: 6px; }
+.saludo h1 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+.saludo p { color: var(--texto-suave); font-size: 1.1rem; }
+
+/* 6. LAS DOS ACCIONES (botones grandes) */
+.acciones { display: flex; flex-direction: column; gap: 14px; }
+.accion {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 88px;               /* muy por encima de los 44px mínimos para tocar */
+  padding: 18px 20px;
+  border-radius: var(--radio);
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease; /* efecto ligero al tocar */
+}
+.accion:active { transform: scale(.98); }
+.accion__icono {
+  width: 48px; height: 48px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 14px;
+}
+.accion__texto { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.accion__texto strong { font-size: 1.12rem; font-weight: 600; line-height: 1.25; }
+.accion__texto span { font-size: .93rem; }
+.accion__flecha { font-size: 1.3rem; flex-shrink: 0; }
+
+/* Botón 1 (agendar): verde lleno, es la acción más importante */
+.accion--principal {
+  background: var(--principal);
+  color: #fff;
+  box-shadow: 0 14px 28px -14px rgba(10, 77, 66, .7);
+}
+.accion--principal .accion__icono { background: rgba(255, 255, 255, .14); }
+.accion--principal .accion__texto span { color: #dbe6f4; }
+.accion--principal:hover { background: var(--principal-oscuro); }
+
+/* Botón 2 (reseña): tarjeta blanca con borde */
+.accion--resena {
+  background: var(--blanco);
+  color: var(--tinta);
+  border: 1px solid var(--borde);
+  box-shadow: 0 10px 24px -18px rgba(19, 33, 43, .5);
+}
+.accion--resena .accion__icono { background: #fdf4d9; color: #c98f00; }
+.accion--resena .accion__texto span { color: var(--texto-suave); }
+.accion--resena .accion__flecha { color: var(--principal); }
+.accion--resena:hover { border-color: var(--principal); }
+
+.nota {
+  margin-top: -12px;
+  padding: 0 4px;
+  font-size: .9rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* 7. CONTACTO (WhatsApp y llamar): discretos, debajo */
+.contacto {
+  display: flex; flex-direction: column; gap: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--borde);
+}
+.contacto__titulo { font-size: .95rem; font-weight: 500; color: var(--texto-suave); text-align: center; }
+.contacto__botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px;
+  border: 1px solid #cfd8d4;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--principal-oscuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+.mini:hover { border-color: var(--principal); }
+
+/* 8. PIE */
+.pie {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: .85rem;
+  color: #5a6973;
+  text-align: center;
+}
+.pie a {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  color: var(--principal);
+  font-weight: 500;
+}
+
+/* Si la persona pidió "reducir movimiento" en su celular, quitamos el efecto al tocar */
+@media (prefers-reduced-motion: reduce) {
+  .accion { transition: none; }
+  .accion:active { transform: none; }
+}

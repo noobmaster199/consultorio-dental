@@ -4,7 +4,7 @@
 // Guarda una copia de la "cáscara" del panel para que abra
 // rápido; las citas SIEMPRE se piden frescas a la base de datos.
 // =========================================================
-const CACHE = "panel-v2";
+const CACHE = "panel-v3";
 const ARCHIVOS = ["./", "index.html", "panel.css", "panel.js", "../config.js", "icono.svg", "icono-192.png", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
@@ -24,8 +24,15 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
-      .then(function (r) { const copia = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copia); }); return r; })
-      .catch(function () { return caches.match(e.request); })
+      .then(function (r) {
+        // solo guardamos respuestas buenas (nunca un error 404/500)
+        if (r.ok) { const copia = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copia); }); }
+        return r;
+      })
+      // sin internet: la copia guardada (sin importar el ?v= de la versión)
+      .catch(function () {
+        return caches.match(e.request, { ignoreSearch: true }).then(function (r) { return r || Response.error(); });
+      })
   );
 });
 
@@ -49,7 +56,8 @@ self.addEventListener("push", function (e) {
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: "window" }).then(function (ventanas) {
-    for (const v of ventanas) if ("focus" in v) return v.focus();
-    return self.clients.openWindow("./");
+    // si el panel ya está abierto, lo enfocamos y recargamos para ver la cita nueva
+    for (const v of ventanas) if ("focus" in v) return v.focus().then(function (w) { return w && w.navigate ? w.navigate(w.url) : w; });
+    return self.clients.openWindow((e.notification.data && e.notification.data.url) || "./");
   }));
 });
